@@ -1,6 +1,6 @@
 # Warm-Stone Editorial Palette, Typography & Geometry Tokens
 
-Every SVG and exported PNG produced by `editorial-diagram` must adhere strictly to these tokens so diagrams stay visually unified across all projects, documents, and machines.
+Every SVG and exported PNG produced by `diagram` must adhere strictly to these tokens so diagrams stay visually unified across all projects, documents, and machines.
 
 ---
 

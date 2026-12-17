@@ -1,5 +1,5 @@
 ---
-name: editorial-diagram
+name: diagram
 description: >-
   Design and render unified Warm-Stone Editorial SVG diagrams and crisp Retina
   PNG charts modeled on Anthropic Engineering's publication visual language
@@ -16,7 +16,7 @@ description: >-
   outputs share one consistent aesthetic across all machines and projects.
 ---
 
-# Warm-Stone Editorial SVG & PNG Diagrams (`editorial-diagram`)
+# Warm-Stone Editorial SVG & PNG Diagrams (`diagram`)
 
 A single source of truth for **publication-grade technical diagrams and data charts** in both **SVG** and **high-DPI Retina PNG** (plus lossless vector PDF), engineered to guarantee identical, calm, Anthropic-Engineering-grade visual craft across every agent and machine.
 

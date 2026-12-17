@@ -1,4 +1,4 @@
-# `editorial-diagram` — Warm-Stone Editorial SVG & PNG Diagram Agent Skill
+# `diagram` — Warm-Stone Editorial SVG & PNG Diagram Agent Skill
 
 An [Agent Skill](https://agentskills.io/) that gives AI coding and writing agents one unified, publication-grade visual language for **both SVG and high-DPI Retina PNG** technical diagrams and data charts—modeled on **Anthropic Engineering's Warm-Stone editorial aesthetic**.
 
@@ -52,19 +52,19 @@ Works with **Claude Code**, **Codex CLI**, **Cursor**, **Antigravity**, and any 
 ### Via `skills` CLI
 
 ```bash
-npx skills add HelloAnner/editorial-diagram
+npx skills add HelloAnner/diagram
 ```
 
 ### Via Git Clone & Symlink
 
 ```bash
-git clone https://github.com/HelloAnner/editorial-diagram.git ~/skills/editorial-diagram
+git clone https://github.com/HelloAnner/diagram.git ~/skills/diagram
 
 # Symlink to the agent skill directories you use:
-ln -sfn ~/skills/editorial-diagram ~/.agents/skills/editorial-diagram
-ln -sfn ~/skills/editorial-diagram ~/.claude/skills/editorial-diagram
-ln -sfn ~/skills/editorial-diagram ~/.codex/skills/editorial-diagram
-ln -sfn ~/skills/editorial-diagram ~/.gemini/skills/editorial-diagram
+ln -sfn ~/skills/diagram ~/.agents/skills/diagram
+ln -sfn ~/skills/diagram ~/.claude/skills/diagram
+ln -sfn ~/skills/diagram ~/.codex/skills/diagram
+ln -sfn ~/skills/diagram ~/.gemini/skills/diagram
 ```
 
 ---

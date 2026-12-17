@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Render & validate Warm-Stone Editorial SVG diagrams into crisp Retina PNGs
-and/or lossless vector PDFs (`editorial-diagram` skill).
+and/or lossless vector PDFs (`diagram` skill).
 
 Features:
 1. `--check-env` inspects `rsvg-convert`, `cairosvg`, and CJK/Latin font availability.
