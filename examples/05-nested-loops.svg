@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 388" width="820" height="388">
+  <defs>
+    <marker id="arr-muted" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="6.5" markerHeight="5.5" orient="auto">
+      <path d="M1,1 L8.5,4 L1,7" fill="none" stroke="#6E6B64" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Warm Stone Outer Gallery Mat -->
+  <rect x="0" y="0" width="820" height="388" fill="#E8E5DC"/>
+  <!-- Cream-White Rounded Inner Stage -->
+  <rect x="16" y="16" width="788" height="356" rx="14" fill="#FAF9F5"/>
+
+  <!-- ================= NESTED LOOP 3: Memory Loop (Outermost) ================= -->
+  <rect x="40" y="36" width="740" height="274" rx="14" fill="#FFFFFF" stroke="#9C978B" stroke-width="1.15"/>
+
+  <!-- ================= NESTED LOOP 2: Outer Loop (Middle) ================= -->
+  <rect x="56" y="50" width="496" height="246" rx="12" fill="#FFFFFF" stroke="#9C978B" stroke-width="1.15"/>
+
+  <!-- ================= NESTED LOOP 1: Inner Loop (Innermost) ================= -->
+  <rect x="72" y="64" width="246" height="218" rx="10" fill="#FFFFFF" stroke="#9C978B" stroke-width="1.15"/>
+
+  <!-- Loop 1 Headings & Nodes -->
+  <text x="88" y="88" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.8" fill="#6E6B64">Inner loop</text>
+  <text x="88" y="110" font-family="Helvetica Neue, Inter, sans-serif" font-size="13.0" font-weight="700" fill="#1F1E1C">Does this edit</text>
+  <text x="88" y="127" font-family="Helvetica Neue, Inter, sans-serif" font-size="13.0" font-weight="700" fill="#1F1E1C">fix it?</text>
+
+  <rect x="88" y="144" width="112" height="34" rx="7" fill="#F2EEFD" stroke="#6D4DC7" stroke-width="1.4"/>
+  <text x="144" y="165" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="11.2" font-weight="700" fill="#1F1E1C">Edit the code</text>
+
+  <!-- Inner check arrow down -->
+  <path d="M200,161 H224 Q230,161 230,167 V200" fill="none" stroke="#6E6B64" stroke-width="1.3" marker-end="url(#arr-muted)"/>
+  <text x="241" y="196" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.0" fill="#6E6B64">Check</text>
+
+  <!-- Inner return arrow up -->
+  <path d="M148,224 H116 Q110,224 110,218 V182" fill="none" stroke="#6E6B64" stroke-width="1.3" marker-end="url(#arr-muted)"/>
+  <text x="118" y="196" font-family="Helvetica Neue, Inter, sans-serif" font-size="9.6" fill="#6E6B64">Still differs</text>
+
+  <rect x="148" y="204" width="154" height="62" rx="8" fill="#EAE7DF" stroke="#9C978B" stroke-width="1.1"/>
+  <text x="225" y="224" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="11.2" font-weight="700" fill="#1F1E1C">Local sandbox</text>
+  <text x="225" y="240" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="9.8" fill="#5C5A54">synthetic request run</text>
+  <text x="225" y="253" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="9.8" fill="#5C5A54">through both versions</text>
+
+  <!-- Loop 2 Headings & Nodes -->
+  <text x="338" y="88" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.8" fill="#6E6B64">Outer loop</text>
+  <text x="338" y="110" font-family="Helvetica Neue, Inter, sans-serif" font-size="13.0" font-weight="700" fill="#1F1E1C">Is it gone in</text>
+  <text x="338" y="127" font-family="Helvetica Neue, Inter, sans-serif" font-size="13.0" font-weight="700" fill="#1F1E1C">production?</text>
+
+  <!-- Outer deploy arrow -->
+  <path d="M318,161 H454 Q460,161 460,167 V200" fill="none" stroke="#6E6B64" stroke-width="1.3" marker-end="url(#arr-muted)"/>
+  <text x="338" y="153" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.0" fill="#6E6B64">Review and deploy</text>
+
+  <!-- Outer return arrow -->
+  <line x1="378" y1="235" x2="324" y2="235" stroke="#6E6B64" stroke-width="1.3" marker-end="url(#arr-muted)"/>
+  <text x="351" y="218" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="9.8" fill="#6E6B64">Still</text>
+  <text x="351" y="230" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="9.8" fill="#6E6B64">differs</text>
+
+  <rect x="380" y="204" width="154" height="62" rx="8" fill="#EAE7DF" stroke="#9C978B" stroke-width="1.1"/>
+  <text x="457" y="224" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="11.2" font-weight="700" fill="#1F1E1C">Live traffic</text>
+  <text x="457" y="240" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="9.8" fill="#5C5A54">shadowed across both</text>
+  <text x="457" y="253" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="9.8" fill="#5C5A54">production builds</text>
+
+  <!-- Loop 3 Headings & Nodes -->
+  <text x="572" y="88" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.8" fill="#6E6B64">Memory loop</text>
+  <text x="572" y="110" font-family="Helvetica Neue, Inter, sans-serif" font-size="13.0" font-weight="700" fill="#1F1E1C">Why does it keep</text>
+  <text x="572" y="127" font-family="Helvetica Neue, Inter, sans-serif" font-size="13.0" font-weight="700" fill="#1F1E1C">happening?</text>
+
+  <!-- Memory arrow -->
+  <path d="M552,161 H680 Q686,161 686,167 V200" fill="none" stroke="#6E6B64" stroke-width="1.3" marker-end="url(#arr-muted)"/>
+  <text x="572" y="153" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.0" fill="#6E6B64">A mistake repeats</text>
+
+  <!-- New rules return arrow -->
+  <line x1="606" y1="235" x2="558" y2="235" stroke="#6E6B64" stroke-width="1.3" marker-end="url(#arr-muted)"/>
+  <text x="582" y="218" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="9.8" fill="#6E6B64">New</text>
+  <text x="582" y="230" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="9.8" fill="#6E6B64">rules</text>
+
+  <rect x="608" y="204" width="154" height="62" rx="8" fill="#FFFFFF" stroke="#9C978B" stroke-width="1.15"/>
+  <text x="685" y="226" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="11.2" font-weight="700" fill="#1F1E1C">Team corrections</text>
+  <text x="685" y="243" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="9.8" fill="#5C5A54">saved as shared rules</text>
+
+  <!-- ================= BOTTOM TIMESCALE AXIS ================= -->
+  <line x1="56" y1="336" x2="770" y2="336" stroke="#6E6B64" stroke-width="1.2" marker-end="url(#arr-muted)"/>
+  <text x="195" y="328" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.6" font-weight="700" fill="#1F1E1C">Under a second to compare</text>
+  <text x="457" y="328" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.6" font-weight="700" fill="#1F1E1C">Hours or days</text>
+  <text x="685" y="328" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.6" font-weight="700" fill="#1F1E1C">As corrections come in</text>
+
+  <text x="410" y="356" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.2" fill="#6E6B64">Each loop can catch what the one inside it misses</text>
+</svg>

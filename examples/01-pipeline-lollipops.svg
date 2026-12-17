@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 356" width="820" height="356">
+  <defs>
+    <marker id="arr-muted" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="6.5" markerHeight="5.5" orient="auto">
+      <path d="M1,1 L8.5,4 L1,7" fill="none" stroke="#6E6B64" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Warm Stone Outer Gallery Mat -->
+  <rect x="0" y="0" width="820" height="356" fill="#E8E5DC"/>
+  <!-- Cream-White Rounded Inner Stage -->
+  <rect x="16" y="16" width="788" height="324" rx="14" fill="#FAF9F5"/>
+
+  <!-- ================= LEFT GROUP ZONE: Snapshot Read Path ================= -->
+  <rect x="30" y="42" width="336" height="278" rx="12" fill="#EAE7DF"/>
+  <!-- Perched Terracotta Pill Callout on Top Edge -->
+  <rect x="73" y="30" width="250" height="24" rx="12" fill="#B83333"/>
+  <text x="198" y="46" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="11.2" font-weight="700" fill="#FFFFFF">Visibility depends on ReadView timing</text>
+
+  <text x="198" y="74" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#1F1E1C">Snapshot read path <tspan font-weight="400" fill="#6E6B64">without row locks</tspan></text>
+
+  <!-- Step 1 -->
+  <rect x="42" y="92" width="88" height="82" rx="9" fill="#EAF2FB" stroke="#3B76B8" stroke-width="1.4"/>
+  <text x="86" y="114" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="11.2" font-weight="700" fill="#1F1E1C">Create</text>
+  <text x="86" y="128" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="11.2" font-weight="700" fill="#1F1E1C">ReadView</text>
+  <text x="86" y="147" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="9.8" fill="#5C5A54">m_ids, min,</text>
+  <text x="86" y="160" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="9.8" fill="#5C5A54">max trx_id</text>
+
+  <line x1="133" y1="133" x2="150" y2="133" stroke="#6E6B64" stroke-width="1.3" marker-end="url(#arr-muted)"/>
+
+  <!-- Step 2 -->
+  <rect x="154" y="92" width="88" height="82" rx="9" fill="#EAF2FB" stroke="#3B76B8" stroke-width="1.4"/>
+  <text x="198" y="114" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="11.2" font-weight="700" fill="#1F1E1C">Walk Undo</text>
+  <text x="198" y="128" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="11.2" font-weight="700" fill="#1F1E1C">version chain</text>
+  <text x="198" y="147" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="9.8" fill="#5C5A54">follow roll_ptr</text>
+  <text x="198" y="160" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="9.8" fill="#5C5A54">oldest first</text>
+
+  <line x1="245" y1="133" x2="262" y2="133" stroke="#6E6B64" stroke-width="1.3" marker-end="url(#arr-muted)"/>
+
+  <!-- Step 3 -->
+  <rect x="266" y="92" width="88" height="82" rx="9" fill="#EAF2FB" stroke="#3B76B8" stroke-width="1.4"/>
+  <text x="310" y="114" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="11.2" font-weight="700" fill="#1F1E1C">Evaluate</text>
+  <text x="310" y="128" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="11.2" font-weight="700" fill="#1F1E1C">visibility</text>
+  <text x="310" y="147" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="9.8" fill="#5C5A54">compare trx_id</text>
+  <text x="310" y="160" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="9.8" fill="#5C5A54">against bounds</text>
+
+  <!-- Failure Lollipops (Left Zone) -->
+  <line x1="86" y1="174" x2="86" y2="220" stroke="#B83B35" stroke-width="1.4"/>
+  <circle cx="86" cy="224" r="6" fill="#B83B35"/>
+  <text x="86" y="246" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.0" fill="#1F1E1C">Mixed read + write</text>
+  <text x="86" y="260" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.0" fill="#1F1E1C">exposes phantom</text>
+  <text x="86" y="274" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.0" fill="#1F1E1C">rows under RR</text>
+
+  <line x1="198" y1="174" x2="198" y2="220" stroke="#B83B35" stroke-width="1.4"/>
+  <circle cx="198" cy="224" r="6" fill="#B83B35"/>
+  <text x="198" y="246" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.0" fill="#1F1E1C">30s+ open trx</text>
+  <text x="198" y="260" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.0" fill="#1F1E1C">stalls Undo purge</text>
+  <text x="198" y="274" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.0" fill="#1F1E1C">&amp; bloats chains</text>
+
+  <line x1="310" y1="174" x2="310" y2="220" stroke="#B83B35" stroke-width="1.4"/>
+  <circle cx="310" cy="224" r="6" fill="#B83B35"/>
+  <text x="310" y="246" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.0" fill="#1F1E1C">Deep OFFSET scan</text>
+  <text x="310" y="260" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.0" fill="#1F1E1C">re-checks 100k rows</text>
+  <text x="310" y="274" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.0" fill="#1F1E1C">(P99 &gt; 180 ms)</text>
+
+  <!-- ================= CENTER ANCHOR: Clustered B+Tree Page ================= -->
+  <line x1="358" y1="133" x2="379" y2="133" stroke="#6E6B64" stroke-width="1.3" marker-end="url(#arr-muted)"/>
+  <rect x="382" y="106" width="56" height="54" rx="11" fill="#EAE7DF" stroke="#9C978B" stroke-width="1.2"/>
+  <text x="410" y="130" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.6" font-weight="700" fill="#1F1E1C">B+Tree</text>
+  <text x="410" y="144" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="9.6" fill="#5C5A54">16 KB</text>
+  <text x="410" y="177" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="9.6" fill="#6E6B64">Shared</text>
+  <text x="410" y="190" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="9.6" fill="#6E6B64">leaf page</text>
+  <line x1="441" y1="133" x2="462" y2="133" stroke="#6E6B64" stroke-width="1.3" marker-end="url(#arr-muted)"/>
+
+  <!-- ================= RIGHT GROUP ZONE: Current Read & Write Path ================= -->
+  <rect x="454" y="42" width="336" height="278" rx="12" fill="#EAE7DF"/>
+  <text x="622" y="74" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#1F1E1C">Current read &amp; write path <tspan font-weight="400" fill="#6E6B64">with locks</tspan></text>
+
+  <!-- Step 4 -->
+  <rect x="466" y="92" width="88" height="82" rx="9" fill="#EAF2FB" stroke="#3B76B8" stroke-width="1.4"/>
+  <text x="510" y="114" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="11.2" font-weight="700" fill="#1F1E1C">Locate</text>
+  <text x="510" y="128" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="11.2" font-weight="700" fill="#1F1E1C">index keys</text>
+  <text x="510" y="147" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="9.8" fill="#5C5A54">secondary or</text>
+  <text x="510" y="160" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="9.8" fill="#5C5A54">clustered PK</text>
+
+  <line x1="557" y1="133" x2="574" y2="133" stroke="#6E6B64" stroke-width="1.3" marker-end="url(#arr-muted)"/>
+
+  <!-- Step 5 -->
+  <rect x="578" y="92" width="88" height="82" rx="9" fill="#EAF2FB" stroke="#3B76B8" stroke-width="1.4"/>
+  <text x="622" y="114" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="11.2" font-weight="700" fill="#1F1E1C">Acquire</text>
+  <text x="622" y="128" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="11.2" font-weight="700" fill="#1F1E1C">index locks</text>
+  <text x="622" y="147" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="9.8" fill="#5C5A54">Record or</text>
+  <text x="622" y="160" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="9.8" fill="#5C5A54">Next-Key + Gap</text>
+
+  <line x1="669" y1="133" x2="686" y2="133" stroke="#6E6B64" stroke-width="1.3" stroke-dasharray="4,2.5" marker-end="url(#arr-muted)"/>
+
+  <!-- Step 6 -->
+  <rect x="690" y="92" width="88" height="82" rx="9" fill="#EAF2FB" stroke="#3B76B8" stroke-width="1.4"/>
+  <text x="734" y="114" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="11.2" font-weight="700" fill="#1F1E1C">Commit</text>
+  <text x="734" y="128" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="11.2" font-weight="700" fill="#1F1E1C">&amp; replicate</text>
+  <text x="734" y="147" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="9.8" fill="#5C5A54">Redo WAL &amp;</text>
+  <text x="734" y="160" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="9.8" fill="#5C5A54">ROW binlog</text>
+
+  <!-- Failure Lollipops (Right Zone) -->
+  <line x1="510" y1="174" x2="510" y2="220" stroke="#B83B35" stroke-width="1.4"/>
+  <circle cx="510" cy="224" r="6" fill="#B83B35"/>
+  <text x="510" y="246" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.0" fill="#1F1E1C">Missing index</text>
+  <text x="510" y="260" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.0" fill="#1F1E1C">escalates row lock</text>
+  <text x="510" y="274" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.0" fill="#1F1E1C">to full table scan</text>
+
+  <line x1="622" y1="174" x2="622" y2="220" stroke="#B83B35" stroke-width="1.4"/>
+  <circle cx="622" cy="224" r="6" fill="#B83B35"/>
+  <text x="622" y="246" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.0" fill="#1F1E1C">Two Gap Locks</text>
+  <text x="622" y="260" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.0" fill="#1F1E1C">collide on INSERT</text>
+  <text x="622" y="274" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.0" fill="#1F1E1C">(ERROR 1213)</text>
+
+  <line x1="734" y1="174" x2="734" y2="218" stroke="#B83B35" stroke-width="1.4"/>
+  <circle cx="734" cy="224" r="6" fill="#EAE7DF" stroke="#B83B35" stroke-width="2.0"/>
+  <text x="734" y="246" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.0" fill="#1F1E1C">Designed against:</text>
+  <text x="734" y="260" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.0" fill="#1F1E1C">ROW binlog avoids</text>
+  <text x="734" y="274" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.0" fill="#1F1E1C">RC replica drift</text>
+</svg>

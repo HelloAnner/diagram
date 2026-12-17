@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 398" width="820" height="398">
+  <defs>
+    <marker id="arr-muted" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="6.5" markerHeight="5.5" orient="auto">
+      <path d="M1,1 L8.5,4 L1,7" fill="none" stroke="#6E6B64" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="6.5" markerHeight="5.5" orient="auto">
+      <path d="M1,1 L8.5,4 L1,7" fill="none" stroke="#3B76B8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Warm Stone Outer Gallery Mat -->
+  <rect x="0" y="0" width="820" height="398" fill="#E8E5DC"/>
+  <!-- Cream-White Rounded Inner Stage -->
+  <rect x="16" y="16" width="788" height="366" rx="14" fill="#FAF9F5"/>
+
+  <!-- ================= TOP HALF: Aligned Parallel Tracks ================= -->
+  <!-- Track Labels -->
+  <text x="68" y="64" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1F1E1C">Legacy</text>
+  <text x="68" y="142" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1F1E1C">Rewrite</text>
+
+  <!-- Legacy Row (White neutral cards) -->
+  <rect x="114" y="42" width="90" height="36" rx="7" fill="#FFFFFF" stroke="#9C978B" stroke-width="1.2"/>
+  <text x="159" y="64" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="11.2" font-weight="600" fill="#1F1E1C">Parse</text>
+  <line x1="208" y1="60" x2="226" y2="60" stroke="#6E6B64" stroke-width="1.2" marker-end="url(#arr-muted)"/>
+
+  <rect x="230" y="42" width="96" height="36" rx="7" fill="#FFFFFF" stroke="#9C978B" stroke-width="1.2"/>
+  <text x="278" y="64" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="11.2" font-weight="600" fill="#1F1E1C">Validate</text>
+  <line x1="330" y1="60" x2="348" y2="60" stroke="#6E6B64" stroke-width="1.2" marker-end="url(#arr-muted)"/>
+
+  <rect x="352" y="42" width="122" height="36" rx="7" fill="#FFFFFF" stroke="#9C978B" stroke-width="1.2"/>
+  <text x="413" y="64" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="11.2" font-weight="600" fill="#1F1E1C">Build payload</text>
+  <line x1="478" y1="60" x2="496" y2="60" stroke="#6E6B64" stroke-width="1.2" marker-end="url(#arr-muted)"/>
+
+  <!-- Shared Downstream Box -->
+  <rect x="500" y="42" width="112" height="36" rx="7" fill="#EAE7DF" stroke="#9C978B" stroke-width="1.1"/>
+  <text x="556" y="57" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.4" font-weight="600" fill="#1F1E1C">Downstream</text>
+  <text x="556" y="70" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="9.6" fill="#6E6B64">called once</text>
+  <line x1="616" y1="60" x2="634" y2="60" stroke="#6E6B64" stroke-width="1.2" marker-end="url(#arr-muted)"/>
+
+  <rect x="638" y="42" width="124" height="36" rx="7" fill="#FFFFFF" stroke="#9C978B" stroke-width="1.2"/>
+  <text x="700" y="64" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="11.2" font-weight="600" fill="#1F1E1C">Format output</text>
+
+  <!-- Rewrite Row (Sky-blue cards) -->
+  <rect x="114" y="120" width="90" height="36" rx="7" fill="#EAF2FB" stroke="#3B76B8" stroke-width="1.3"/>
+  <text x="159" y="142" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="11.2" font-weight="600" fill="#1F1E1C">Parse</text>
+  <line x1="208" y1="138" x2="226" y2="138" stroke="#3B76B8" stroke-width="1.2" marker-end="url(#arr-blue)"/>
+
+  <rect x="230" y="120" width="96" height="36" rx="7" fill="#EAF2FB" stroke="#3B76B8" stroke-width="1.3"/>
+  <text x="278" y="142" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="11.2" font-weight="600" fill="#1F1E1C">Validate</text>
+  <line x1="330" y1="138" x2="348" y2="138" stroke="#3B76B8" stroke-width="1.2" marker-end="url(#arr-blue)"/>
+
+  <rect x="352" y="120" width="122" height="36" rx="7" fill="#EAF2FB" stroke="#3B76B8" stroke-width="1.5"/>
+  <text x="413" y="142" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="11.2" font-weight="700" fill="#1F1E1C">Build payload</text>
+
+  <!-- Replayed output dashed connector -->
+  <path d="M524,78 V138 H634" fill="none" stroke="#6E6B64" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arr-muted)"/>
+  <text x="578" y="131" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="9.6" fill="#6E6B64">Output replayed</text>
+
+  <rect x="638" y="120" width="124" height="36" rx="7" fill="#EAF2FB" stroke="#3B76B8" stroke-width="1.3"/>
+  <text x="700" y="142" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="11.2" font-weight="600" fill="#1F1E1C">Format output</text>
+
+  <!-- Checkpoint Parity Dots Between Rows -->
+  <line x1="159" y1="78" x2="159" y2="120" stroke="#CCC7BA" stroke-width="1"/>
+  <circle cx="159" cy="99" r="5.5" fill="#1B7F5C"/>
+  <text x="171" y="103" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.2" font-weight="600" fill="#1F1E1C">Same</text>
+
+  <line x1="278" y1="78" x2="278" y2="120" stroke="#CCC7BA" stroke-width="1"/>
+  <circle cx="278" cy="99" r="5.5" fill="#1B7F5C"/>
+  <text x="290" y="103" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.2" font-weight="600" fill="#1F1E1C">Same</text>
+
+  <line x1="413" y1="78" x2="413" y2="120" stroke="#CCC7BA" stroke-width="1"/>
+  <circle cx="413" cy="99" r="5.5" fill="#B83B35"/>
+  <text x="425" y="103" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.2" font-weight="700" fill="#B83B35">First to differ</text>
+
+  <line x1="700" y1="78" x2="700" y2="120" stroke="#CCC7BA" stroke-width="1"/>
+  <circle cx="700" cy="99" r="5.5" fill="#1B7F5C"/>
+  <text x="712" y="103" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.2" font-weight="600" fill="#1F1E1C">Same</text>
+
+  <!-- ================= MIDDLE BAND: Zoomed Byte-Offset Diff ================= -->
+  <rect x="44" y="176" width="732" height="114" rx="10" fill="none" stroke="#B8B3A6" stroke-width="1.1" stroke-dasharray="4,3"/>
+  <text x="58" y="196" font-family="Helvetica Neue, Inter, sans-serif" font-size="11.0" font-weight="700" fill="#1F1E1C">The two payloads</text>
+  <text x="762" y="196" text-anchor="end" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.2" font-weight="600" fill="#5C5A54">Compared in memory; raw text never logged</text>
+
+  <!-- Zoom connector from Build payload -->
+  <line x1="413" y1="156" x2="413" y2="205" stroke="#6E6B64" stroke-width="1.2" marker-end="url(#arr-muted)"/>
+
+  <!-- Piece 2 + Byte 17 indicator -->
+  <text x="208" y="216" font-family="Helvetica Neue, Inter, sans-serif" font-size="9.6" fill="#6E6B64">Piece 2</text>
+  <circle cx="413" cy="213" r="4.5" fill="#B83B35"/>
+  <text x="423" y="216.5" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.0" font-weight="700" fill="#1F1E1C">Byte 17</text>
+  <text x="530" y="216.5" font-family="Helvetica Neue, Inter, sans-serif" font-size="9.6" fill="#6E6B64">Same length, JSON keys in different order</text>
+
+  <!-- Legacy Payload Bar -->
+  <text x="86" y="241" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.6" font-weight="700" fill="#1F1E1C">Legacy</text>
+  <rect x="122" y="224" width="76" height="24" rx="5" fill="#FFFFFF" stroke="#9C978B" stroke-width="1.1"/>
+  <text x="160" y="240" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.0" fill="#5C5A54">Piece 1</text>
+
+  <rect x="204" y="224" width="474" height="24" rx="5" fill="#FFFFFF" stroke="#9C978B" stroke-width="1.1"/>
+  <text x="303" y="240" font-family="Maple Mono NF CN, JetBrains Mono, monospace" font-size="10.2" fill="#1F1E1C">{"properties": {"</text>
+  <text x="418" y="240" font-family="Maple Mono NF CN, JetBrains Mono, monospace" font-size="10.2" font-weight="700" fill="#1F1E1C">reasoning": {...}, "answer": {...}}, ...}</text>
+
+  <rect x="684" y="224" width="78" height="24" rx="5" fill="#FFFFFF" stroke="#9C978B" stroke-width="1.1"/>
+  <text x="723" y="240" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.0" fill="#5C5A54">Piece 3</text>
+
+  <!-- Rewrite Payload Bar -->
+  <text x="86" y="273" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.6" font-weight="700" fill="#1F1E1C">Rewrite</text>
+  <rect x="122" y="256" width="76" height="24" rx="5" fill="#EAF2FB" stroke="#3B76B8" stroke-width="1.2"/>
+  <text x="160" y="272" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.0" fill="#1F1E1C">Piece 1</text>
+
+  <rect x="204" y="256" width="474" height="24" rx="5" fill="#EAF2FB" stroke="#3B76B8" stroke-width="1.2"/>
+  <text x="303" y="272" font-family="Maple Mono NF CN, JetBrains Mono, monospace" font-size="10.2" fill="#1F1E1C">{"properties": {"</text>
+  <text x="418" y="272" font-family="Maple Mono NF CN, JetBrains Mono, monospace" font-size="10.2" font-weight="700" fill="#1F1E1C">answer": {...}, "reasoning": {...}}, ...}</text>
+
+  <rect x="684" y="256" width="78" height="24" rx="5" fill="#EAF2FB" stroke="#3B76B8" stroke-width="1.2"/>
+  <text x="723" y="272" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.0" fill="#1F1E1C">Piece 3</text>
+
+  <!-- Vertical Byte 17 Red Hairline -->
+  <line x1="413" y1="218" x2="413" y2="286" stroke="#B83B35" stroke-width="1.5"/>
+
+  <!-- ================= BOTTOM STRIP: Fingerprint Record -> Agent ================= -->
+  <line x1="413" y1="290" x2="413" y2="314" stroke="#6E6B64" stroke-width="1.2" marker-end="url(#arr-muted)"/>
+  <text x="424" y="307" font-family="Helvetica Neue, Inter, sans-serif" font-size="9.8" fill="#6E6B64">The record: where, not what</text>
+
+  <rect x="44" y="318" width="496" height="48" rx="8" fill="#EAE7DF" stroke="#9C978B" stroke-width="1.1"/>
+  <g font-family="Helvetica Neue, Inter, sans-serif">
+    <text x="64" y="336" font-size="9.6" fill="#6E6B64">Step</text>
+    <text x="64" y="353" font-size="10.6" font-weight="700" fill="#1F1E1C">Build payload</text>
+
+    <text x="176" y="336" font-size="9.6" fill="#6E6B64">Piece</text>
+    <text x="176" y="353" font-size="10.6" font-weight="700" fill="#1F1E1C">2 of 3</text>
+
+    <text x="252" y="336" font-size="9.6" fill="#6E6B64">Lengths, bytes</text>
+    <text x="252" y="353" font-size="10.6" font-weight="700" fill="#1F1E1C">190 and 190</text>
+
+    <text x="364" y="336" font-size="9.6" fill="#6E6B64">First difference</text>
+    <circle cx="370" cy="349.5" r="4.2" fill="#B83B35"/>
+    <text x="380" y="353" font-size="10.6" font-weight="700" fill="#1F1E1C">Byte 17</text>
+
+    <text x="468" y="336" font-size="9.6" fill="#6E6B64">Text</text>
+    <text x="468" y="353" font-size="10.6" font-weight="700" fill="#1F1E1C">None</text>
+  </g>
+
+  <line x1="544" y1="342" x2="572" y2="342" stroke="#6E6B64" stroke-width="1.3" marker-end="url(#arr-muted)"/>
+
+  <!-- Lavender Agent Box -->
+  <rect x="576" y="318" width="200" height="48" rx="8" fill="#F2EEFD" stroke="#6D4DC7" stroke-width="1.3"/>
+  <text x="676" y="337" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.8" font-weight="700" fill="#1F1E1C">Debugging agent</text>
+  <text x="676" y="353" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="9.8" fill="#5C5A54">works back from record to code</text>
+</svg>

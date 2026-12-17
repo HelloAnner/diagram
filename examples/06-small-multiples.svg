@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 278" width="820" height="278">
+  <defs>
+    <marker id="arr-down" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="6" markerHeight="5" orient="auto">
+      <path d="M1,1 L8.5,4 L1,7" fill="none" stroke="#1F1E1C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Warm Stone Outer Gallery Mat -->
+  <rect x="0" y="0" width="820" height="278" fill="#E8E5DC"/>
+
+  <!-- ================= CARD 1: CPU Used Per Request ================= -->
+  <rect x="16" y="16" width="252" height="246" rx="12" fill="#FAF9F5"/>
+  <text x="142" y="42" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.4" fill="#6E6B64">CPU used per request</text>
+  <text x="142" y="61" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="13.2" font-weight="700" fill="#1F1E1C">about 70% less</text>
+
+  <!-- Axes -->
+  <line x1="60" y1="84" x2="60" y2="220" stroke="#6E6B64" stroke-width="1"/>
+  <line x1="60" y1="220" x2="244" y2="220" stroke="#6E6B64" stroke-width="1"/>
+  <g font-family="Helvetica Neue, Inter, sans-serif" font-size="9.2" fill="#6E6B64" text-anchor="end">
+    <text x="53" y="96">100</text><text x="53" y="152">50</text><text x="53" y="208">0</text>
+  </g>
+  <g font-family="Helvetica Neue, Inter, sans-serif" font-size="9.4" font-weight="600" fill="#1F1E1C" text-anchor="middle">
+    <text x="86" y="236">Aug</text><text x="130" y="236">Sep</text><text x="202" y="236">Oct</text>
+  </g>
+
+  <!-- Stacked Area: Legacy (Putty) vs New (Soft Blue) -->
+  <path d="M78,92 L92,94 L108,108 L126,120 L144,154 L164,160 L186,166 L216,174 L216,204 L78,204 Z" fill="#C9C4B8"/>
+  <path d="M78,204 L112,203 L126,196 L142,174 L166,173 L216,174 L216,204 Z" fill="#7BAAD8"/>
+  <path d="M78,92 L92,94 L108,108 L126,120 L144,154 L164,160 L186,166 L216,174" fill="none" stroke="#1F1E1C" stroke-width="1.9"/>
+
+  <text x="108" y="164" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.2" font-weight="700" fill="#1F1E1C">Legacy</text>
+  <text x="194" y="196" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.2" font-weight="700" fill="#1F1E1C">New</text>
+
+  <circle cx="84" cy="92" r="3.4" fill="#1F1E1C"/>
+  <circle cx="216" cy="174" r="3.4" fill="#1F1E1C"/>
+  <line x1="230" y1="92" x2="230" y2="169" stroke="#1F1E1C" stroke-width="1.2" marker-end="url(#arr-down)"/>
+
+  <!-- ================= CARD 2: Memory Used Per Request ================= -->
+  <rect x="284" y="16" width="252" height="246" rx="12" fill="#FAF9F5"/>
+  <text x="410" y="42" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.4" fill="#6E6B64">Memory used per request</text>
+  <text x="410" y="61" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="13.2" font-weight="700" fill="#1F1E1C">more than 80% less</text>
+
+  <line x1="328" y1="84" x2="328" y2="220" stroke="#6E6B64" stroke-width="1"/>
+  <line x1="328" y1="220" x2="512" y2="220" stroke="#6E6B64" stroke-width="1"/>
+  <g font-family="Helvetica Neue, Inter, sans-serif" font-size="9.2" fill="#6E6B64" text-anchor="end">
+    <text x="321" y="96">100</text><text x="321" y="152">50</text><text x="321" y="208">0</text>
+  </g>
+  <g font-family="Helvetica Neue, Inter, sans-serif" font-size="9.4" font-weight="600" fill="#1F1E1C" text-anchor="middle">
+    <text x="354" y="236">Aug</text><text x="398" y="236">Sep</text><text x="470" y="236">Oct</text>
+  </g>
+
+  <path d="M346,96 L360,92 L378,108 L394,109 L412,166 L432,170 L456,182 L486,188 L486,204 L346,204 Z" fill="#C9C4B8"/>
+  <path d="M346,204 L394,203 L414,195 L446,193 L486,190 L486,204 Z" fill="#7BAAD8"/>
+  <path d="M346,96 L360,92 L378,108 L394,109 L412,166 L432,170 L456,182 L486,188" fill="none" stroke="#1F1E1C" stroke-width="1.9"/>
+
+  <circle cx="354" cy="92" r="3.4" fill="#1F1E1C"/>
+  <circle cx="486" cy="188" r="3.4" fill="#1F1E1C"/>
+  <line x1="498" y1="92" x2="498" y2="183" stroke="#1F1E1C" stroke-width="1.2" marker-end="url(#arr-down)"/>
+
+  <!-- ================= CARD 3: Median Latency ================= -->
+  <rect x="552" y="16" width="252" height="246" rx="12" fill="#FAF9F5"/>
+  <text x="678" y="42" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="10.4" fill="#6E6B64">Median time to first byte</text>
+  <text x="678" y="61" text-anchor="middle" font-family="Helvetica Neue, Inter, sans-serif" font-size="13.2" font-weight="700" fill="#1F1E1C">about 20% less</text>
+
+  <line x1="596" y1="84" x2="596" y2="220" stroke="#6E6B64" stroke-width="1"/>
+  <line x1="596" y1="220" x2="780" y2="220" stroke="#6E6B64" stroke-width="1"/>
+  <g font-family="Helvetica Neue, Inter, sans-serif" font-size="9.2" fill="#6E6B64" text-anchor="end">
+    <text x="589" y="96">100</text><text x="589" y="152">50</text><text x="589" y="208">0</text>
+  </g>
+  <g font-family="Helvetica Neue, Inter, sans-serif" font-size="9.4" font-weight="600" fill="#1F1E1C" text-anchor="middle">
+    <text x="626" y="236">Aug 24</text><text x="688" y="236">Sep 7</text><text x="746" y="236">Sep 21</text>
+  </g>
+
+  <!-- Subtle pre-rollout trend (muted) + active rollout curve (dark) -->
+  <line x1="658" y1="96" x2="764" y2="96" stroke="#CCC7BA" stroke-width="1" stroke-dasharray="3,2.5"/>
+  <path d="M614,82 L636,96 L658,96" fill="none" stroke="#B8B3A6" stroke-width="1.8"/>
+  <path d="M658,96 L682,102 L706,118 L730,115 L756,118" fill="none" stroke="#1F1E1C" stroke-width="1.9"/>
+
+  <circle cx="662" cy="96" r="3.4" fill="#1F1E1C"/>
+  <circle cx="756" cy="118" r="3.4" fill="#1F1E1C"/>
+  <line x1="768" y1="96" x2="768" y2="115" stroke="#1F1E1C" stroke-width="1.2" marker-end="url(#arr-down)"/>
+</svg>
