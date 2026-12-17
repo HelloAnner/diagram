@@ -2,7 +2,7 @@
 
 An [Agent Skill](https://agentskills.io/) that gives AI coding and writing agents one unified, publication-grade visual language for **both SVG and high-DPI Retina PNG** technical diagrams and data charts—modeled on **Anthropic Engineering's Warm-Stone editorial aesthetic**.
 
-> **Composable suite:** Pairs seamlessly with [`HelloAnner/tech-narrative`](https://github.com/HelloAnner/tech-narrative) (technical writing & causal structure) and [`HelloAnner/print-study-pdf`](https://github.com/HelloAnner/print-study-pdf) (bilingual editorial A4 PDFs) so your prose, standalone SVG/PNG graphics, and long-form PDFs share one unmistakable visual identity.
+> **Composable suite:** Pairs seamlessly with [`HelloAnner/tech-narrative`](https://github.com/HelloAnner/tech-narrative) (technical writing & causal structure) and [`HelloAnner/print-study-pdf`](https://github.com/HelloAnner/print-study-pdf) (English editorial A4 PDFs) so your prose, standalone SVG/PNG graphics, and long-form PDFs share one unmistakable visual identity.
 
 ---
 

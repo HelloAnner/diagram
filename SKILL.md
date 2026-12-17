@@ -88,5 +88,5 @@ Always inspect every rendered `.png` using `read_file` before delivering or embe
 3. **Instant 3-second clarity**: confirm a reader immediately understands the thesis, anchors, and contrast without squinting.
 
 ## Composable Workflow
-- Pair with **`print-study-pdf`** to embed Warm-Stone diagrams seamlessly into bilingual A4 monographs (`-f pdf` or automatic SVG conversion inside `print-study-pdf/scripts/build_pdf.py`).
+- Pair with **`print-study-pdf`** to embed Warm-Stone diagrams seamlessly into English editorial A4 monographs (`-f pdf` or automatic SVG conversion inside `print-study-pdf/scripts/build_pdf.py`).
 - Pair with **`tech-narrative`** to anchor every diagram in real engineering mechanisms, regressions, and verifiable numbers.
