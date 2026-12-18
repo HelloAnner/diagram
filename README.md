@@ -35,21 +35,13 @@ An [Agent Skill](https://agentskills.io/) that gives AI coding and writing agent
   </tr>
 </table>
 
-### Context-Driven Language (Chinese & English)
-
-SVG label language automatically follows the surrounding body prose or user context—concise Chinese + natural English tech terms for Chinese articles/notes/slides, and plain English for English blogs or `print-study-pdf` monographs:
-
-<p align="center">
-  <img src="./assets/07-zh-pipeline-lollipops.png" width="76%" alt="Chinese-context Warm-Stone pipeline diagram with failure lollipops" />
-</p>
-
 ---
 
 ## Why One Unified SVG → PNG / PDF Pipeline?
 
 - **SVG and PNG are pixel-identical**: every diagram is authored once as crisp, semantic vector SVG (`viewBox="0 0 820 H"`) and exported to 2×/3× Retina PNG (for Markdown, Obsidian, Notion, Feishu/Lark, slides, READMEs) or lossless vector PDF (for LaTeX / `print-study-pdf`) via [`scripts/render_diagram.py`](./scripts/render_diagram.py).
 - **Calm, recognizable Warm-Stone aesthetic**: warm stone gallery mat (`#E8E5DC`), rounded cream-white stage (`#FAF9F5`), warm oatmeal zones (`#EAE7DF`), putty dot-grid backdrops (`#D6D2C7`), and organic semantic accents (Forest Emerald `#1B7F5C`, Terracotta Crimson `#B83B35`, Soft Sky Blue `#3B76B8`, Editorial Lavender `#6D4DC7`)—zero muddy drop shadows, zero heavy dark banners, zero generic buzzword boxes.
-- **Context-driven label language**: never hardcodes English-only; automatically matches Chinese prose (concise Chinese + standard English technical terms) or English prose (plain English) with one unified cross-platform Latin + CJK font stack.
+- **Plain, precise English labels**: short everyday wording paired with exact technical terms and direct numeric callouts—never wordy or ornate.
 - **Built-in validation**: `render_diagram.py` verifies XML validity, explicit `viewBox`, warm-stone mat consistency, and renderer/font availability across macOS, Linux, and Windows.
 
 ---
@@ -106,14 +98,13 @@ python3 scripts/render_diagram.py examples/ -f png -z 2 -o assets/
 ├── references/
 │   ├── palette-and-tokens.md          # Exact hex tokens, radii, strokes & cross-platform font stacks
 │   └── archetypes.md                  # Structural blueprints for all 6 storytelling archetypes
-├── examples/                          # Verified, copy-ready SVG archetype references (EN + ZH)
+├── examples/                          # 6 verified, copy-ready SVG archetype references
 │   ├── 01-pipeline-lollipops.svg
 │   ├── 02-timeseries-context.svg
 │   ├── 03-dotgrid-matrix.svg
 │   ├── 04-parallel-diff.svg
 │   ├── 05-nested-loops.svg
-│   ├── 06-small-multiples.svg
-│   └── 07-zh-pipeline-lollipops.svg
+│   └── 06-small-multiples.svg
 ├── assets/                            # Rendered 2x Retina PNG showcase previews
 ├── LICENSE
 └── README.md

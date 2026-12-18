@@ -11,12 +11,11 @@ description: >-
   before/after parallel comparisons, nested feedback loops, annotated
   time-series charts, or small-multiples sparklines—whether the final output is
   SVG, PNG, or vector PDF (for Markdown, Obsidian, slides, blogs, READMEs, or
-  print-study-pdf). Diagram label language adapts to the surrounding body prose
-  or user context (concise Chinese + English technical terms for Chinese docs/notes,
-  plain English for English docs/monographs)—never assuming English-only. Always
-  authors clean semantic SVG first and renders pixel-identical high-DPI PNG/PDF
-  via scripts/render_diagram.py so SVG and PNG outputs share one consistent
-  aesthetic across all machines and projects.
+  print-study-pdf). Labels inside diagrams default to plain, direct, precise
+  English (common everyday words + exact technical terms, never wordy or ornate).
+  Always authors clean semantic SVG first and renders pixel-identical high-DPI
+  PNG/PDF via scripts/render_diagram.py so SVG and PNG outputs share one
+  consistent aesthetic across all machines and projects.
 ---
 
 # Warm-Stone Editorial SVG & PNG Diagrams (`diagram`)
@@ -38,14 +37,12 @@ A single source of truth for **publication-grade technical diagrams and data cha
    - **Soft Sky Blue**: `#3B76B8` + `#EAF2FB` fill (active/new system stages, target architecture steps)
    - **Editorial Lavender**: `#6D4DC7` + `#F2EEFD` fill (agents, automation wrappers, control layers)
 3. **One Clear Story Per Figure — Zero Buzzword Boxes**:
-   - Never draw generic boxes labeled `Core Engine`, `Smart Hub`, `Data Loop`, or `核心中台`.
+   - Never draw generic boxes labeled `Core Engine`, `Smart Hub`, or `Data Loop`.
    - Every node, lollipop, dot, and annotation must carry **concrete domain signal**: exact component names, byte offsets, latencies, failure modes, counts, or thresholds (`A 1M limit read as 200K`, `20 options make over a million combinations`, `24% → 99.6%`).
    - Prefer **direct labeling** (big bold endpoint numbers, inline leader-line callouts, concrete 2-line captions under failure pins) over legend hunting.
-4. **Context-Driven Language Match (Never Hardcode English-Only)**:
-   - **Follow the language of the body prose / host document / user context** (unless the user explicitly specifies a label language):
-     - **Chinese body / notes / posts / slides** (e.g., Chinese Markdown, Obsidian, Feishu/Lark, Chinese tech blogs): write concise, natural **Chinese** labels inside the SVG while keeping standard English technical identifiers, metrics, and acronyms intact (`API`, `P99`, `WAL`, `MVCC`, `ReadView`, `16 KB`, `ERROR 1213`). See [07-zh-pipeline-lollipops.svg](./examples/07-zh-pipeline-lollipops.svg).
-     - **English body / English-only documents** (e.g., `print-study-pdf` monographs, English engineering blogs, English READMEs): write crisp, conversational **plain English** inside the SVG (bold 2–4 word titles + muted 1-line subtitles).
-   - Always use the cross-platform Latin+CJK font stack (`Helvetica Neue, Inter, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, STHeiti, sans-serif`) whenever CJK text appears so `rsvg-convert` renders crisp glyphs across macOS and Linux.
+4. **Plain, Precise English Labels**:
+   - Write all labels inside SVGs in **crisp, simple, plain English**—bold 2–4 word titles + muted 1-line subtitles, pairing common everyday words (`checks`, `settings`, `reply`, `two falls from changes on the Rust side`) with exact technical terms (`ReadView`, `WAL`, `P99`, `16 KB`).
+   - Avoid fancy or overly complex wording so every diagram stays scannable in 3 seconds across slides, Markdown notes, blogs, and `print-study-pdf`.
 
 ## Six Core Storytelling Archetypes
 
@@ -62,16 +59,15 @@ Before writing any `<svg>`, pick the archetype from [archetypes.md](./references
 
 ## End-to-End Workflow
 
-### Step 1: Pick the Archetype, Language & Concrete Data Points
+### Step 1: Pick the Archetype & Concrete Data Points
 1. Identify the **single core takeaway** the reader must grasp in 3 seconds.
-2. Determine the **SVG label language** from the host document / surrounding body prose / conversation context (Chinese body → concise Chinese + standard English tech terms; English body or `print-study-pdf` → plain English; explicit user preference always wins).
-3. Select one of the 6 archetypes in [archetypes.md](./references/archetypes.md) (or inspect the closest SVG in [examples/](./examples/), including [07-zh-pipeline-lollipops.svg](./examples/07-zh-pipeline-lollipops.svg) for Chinese layout cadence).
-4. List every real name, number, threshold, or failure mode that will appear inside the figure—cut anything vague.
+2. Select one of the 6 archetypes in [archetypes.md](./references/archetypes.md) (or inspect the closest SVG in [examples/](./examples/)).
+3. List every real name, number, threshold, or failure mode that will appear inside the figure—written in short, plain, precise English, cutting anything vague.
 
 ### Step 2: Author Clean Semantic SVG
 - Standard canvas width: **`viewBox="0 0 820 H"`** (explicit `width="820" height="H"` attributes).
-- Follow exact hex colors, corner radii (`rx="14"` stage, `rx="12"` sub-zone, `rx="9"` step card, `rx="10"` dot-grid), stroke weights (`1.2–1.6px`), and CJK/Latin font stacks in [palette-and-tokens.md](./references/palette-and-tokens.md).
-- Leave generous horizontal padding (`>= 12–16px` inside cards) and clean gutters (`>= 16px` between zones) so neither English nor wider CJK characters ever clip or collide with arrows.
+- Follow exact hex colors, corner radii (`rx="14"` stage, `rx="12"` sub-zone, `rx="9"` step card, `rx="10"` dot-grid), stroke weights (`1.2–1.6px`), and font stacks in [palette-and-tokens.md](./references/palette-and-tokens.md).
+- Leave generous horizontal padding (`>= 12–16px` inside cards) and clean gutters (`>= 16px` between zones) so text never clips or collides with arrows.
 
 ### Step 3: Validate & Export SVG → Retina PNG / Vector PDF
 First verify the local renderer on a new host (`python3 <skill-dir>/scripts/render_diagram.py --check-env`), then render:
@@ -89,7 +85,7 @@ python3 <skill-dir>/scripts/render_diagram.py ./figures/ -f png -z 2 -o ./assets
 
 ### Step 4: Mandatory Visual QA Before Delivery
 Always inspect every rendered `.png` using `read_file` before delivering or embedding:
-1. **Zero text collisions, clipping, or missing glyphs**: check titles vs. top-right legends, node subtitles vs. card borders, axis labels vs. data points, lollipop captions vs. neighbors, and confirm CJK/Latin text matches the surrounding document language with crisp font rendering (zero tofu boxes).
+1. **Zero text collisions or clipping**: check titles vs. top-right legends, node subtitles vs. card borders, axis labels vs. data points, and lollipop captions vs. neighbors; confirm labels stay in crisp, simple English.
 2. **Exact Warm-Stone aesthetic**: confirm warm-stone mat (`#E8E5DC`), cream-white stage (`#FAF9F5`), balanced symmetry, muted organic colors, and zero shadows/heavy dark fills.
 3. **Instant 3-second clarity**: confirm a reader immediately understands the thesis, anchors, and contrast without squinting.
 

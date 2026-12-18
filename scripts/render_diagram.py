@@ -4,7 +4,7 @@ Render & validate Warm-Stone Editorial SVG diagrams into crisp Retina PNGs
 and/or lossless vector PDFs (`diagram` skill).
 
 Features:
-1. `--check-env` inspects `rsvg-convert`, `cairosvg`, and CJK/Latin font availability.
+1. `--check-env` inspects `rsvg-convert`, `cairosvg`, and system font availability.
 2. Validates SVG structure (valid XML, explicit `viewBox`, warm-stone outer mat,
    no broken font stacks) before rendering.
 3. Exports high-DPI Retina PNG (`--format png`, default 2x zoom / ~192-220 DPI)
@@ -75,9 +75,8 @@ def check_environment() -> int:
                 if name.strip()
             }
             slots = [
-                ("Latin Sans", ["Helvetica Neue", "Inter", "Noto Sans", "Liberation Sans", "Arial"]),
-                ("CJK Sans  ", ["PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC", "STHeiti", "Microsoft YaHei"]),
-                ("Monospace ", ["Maple Mono NF CN", "JetBrains Mono", "Fira Code", "DejaVu Sans Mono", "Menlo"]),
+                ("Sans     ", ["Helvetica Neue", "Inter", "Noto Sans", "Liberation Sans", "Arial"]),
+                ("Monospace", ["Maple Mono NF CN", "JetBrains Mono", "Fira Code", "DejaVu Sans Mono", "Menlo"]),
             ]
             print("[Font Resolution Preview]")
             for label, candidates in slots:
