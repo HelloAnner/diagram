@@ -76,7 +76,7 @@ def check_environment() -> int:
             }
             slots = [
                 ("Latin Sans", ["Helvetica Neue", "Inter", "Noto Sans", "Liberation Sans", "Arial"]),
-                ("CJK Sans  ", ["Noto Sans CJK SC", "Source Han Sans SC", "STHeiti", "Microsoft YaHei"]),
+                ("CJK Sans  ", ["PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC", "STHeiti", "Microsoft YaHei"]),
                 ("Monospace ", ["Maple Mono NF CN", "JetBrains Mono", "Fira Code", "DejaVu Sans Mono", "Menlo"]),
             ]
             print("[Font Resolution Preview]")

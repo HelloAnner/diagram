@@ -63,7 +63,7 @@ Use a standard canvas width of **`820px`** (`viewBox="0 0 820 H"` with explicit 
 
 ## 3. Cross-Platform Typography Scale (820px Canvas)
 
-- **Sans Stack**: `font-family="Helvetica Neue, Inter, Noto Sans CJK SC, STHeiti, sans-serif"`
+- **Sans Stack (Latin + CJK)**: `font-family="Helvetica Neue, Inter, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, STHeiti, sans-serif"`
 - **Monospace Stack** (code, JSON, SQL, byte offsets): `font-family="Maple Mono NF CN, JetBrains Mono, DejaVu Sans Mono, monospace"`
 
 | Element | Font Size | Weight | Color |
@@ -74,6 +74,11 @@ Use a standard canvas width of **`820px`** (`viewBox="0 0 820 H"` with explicit 
 | Step Card Title / Bold Callout | `11.0px–11.5px` | `700` | `#1F1E1C` |
 | Subtitle / Axis Label / Lollipop Caption | `9.8px–10.8px` | `400` or `600` | `#5C5A54` or `#1F1E1C` |
 | Micro Edge Label / Pill Tag | `9.5px–10.2px` | `400` or `700` | `#6E6B64` or `#FFFFFF` |
+
+### Language & CJK / Latin Typography Guidance
+- **Match surrounding context**: Author SVG labels in **Chinese** (keeping standard English technical identifiers/metrics like `API`, `P99`, `WAL`, `MVCC`, `ReadView`, `16 KB`) when the host article, note, slide deck, or conversation is in Chinese; author in **plain English** when the host document is English (such as `print-study-pdf` monographs or English engineering posts).
+- **CJK glyph width budget**: Full-width Chinese characters occupy roughly `1.0em` each (wider than proportional Latin letters). On an `88px`-wide step card, keep Chinese titles to **3–5 characters per line** (`11.0px` bold) and subtitles to **5–6 characters per line** (`9.6px`); under failure lollipops (`112px` center spacing), keep captions to **6–8 characters per line** (`9.8px`), or widen cards proportionally.
+- **Mixed CJK + Latin polish**: Keep numbers, units, and identifiers crisp (`30s+ 长事务`, `P99 > 180 ms`, `写 Redo WAL`) without awkward forced translations of established engineering terms.
 
 ---
 

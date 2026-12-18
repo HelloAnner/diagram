@@ -2,6 +2,8 @@
 
 Pick the archetype whose spatial structure mirrors the reader's mental model. Complete, verified `.svg` implementations of all six archetypes live in [`../examples/`](../examples/).
 
+> **Language-Agnostic Blueprints:** Every archetype below adapts to the language of its surrounding document or user context—use concise Chinese + natural English tech terms for Chinese articles/notes (see [`07-zh-pipeline-lollipops.svg`](../examples/07-zh-pipeline-lollipops.svg)), and crisp plain English for English documents (such as `print-study-pdf`).
+
 ---
 
 ## Archetype A — Annotated Pipeline + Failure Lollipops
