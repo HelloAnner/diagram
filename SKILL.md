@@ -11,11 +11,13 @@ description: >-
   before/after parallel comparisons, nested feedback loops, annotated
   time-series charts, or small-multiples sparklines—whether the final output is
   SVG, PNG, or vector PDF (for Markdown, Obsidian, slides, blogs, READMEs, or
-  print-study-pdf). Labels inside diagrams default to plain, direct, precise
-  English (common everyday words + exact technical terms, never wordy or ornate).
-  Always authors clean semantic SVG first and renders pixel-identical high-DPI
-  PNG/PDF via scripts/render_diagram.py so SVG and PNG outputs share one
-  consistent aesthetic across all machines and projects.
+  print-study-pdf). Labels inside diagrams match the language of the host PDF,
+  document, or conversation context (concise, natural Chinese + standard English
+  tech terms for Chinese PDFs/docs; plain, direct, precise English when the PDF
+  or document is in English, e.g., `use english`). Always authors clean semantic
+  SVG first and renders pixel-identical high-DPI PNG/PDF via
+  scripts/render_diagram.py so SVG and PNG outputs share one consistent
+  aesthetic across all machines and projects.
 ---
 
 # Warm-Stone Editorial SVG & PNG Diagrams (`diagram`)
@@ -40,9 +42,11 @@ A single source of truth for **publication-grade technical diagrams and data cha
    - Never draw generic boxes labeled `Core Engine`, `Smart Hub`, or `Data Loop`.
    - Every node, lollipop, dot, and annotation must carry **concrete domain signal**: exact component names, byte offsets, latencies, failure modes, counts, or thresholds (`A 1M limit read as 200K`, `20 options make over a million combinations`, `24% → 99.6%`).
    - Prefer **direct labeling** (big bold endpoint numbers, inline leader-line callouts, concrete 2-line captions under failure pins) over legend hunting.
-4. **Plain, Precise English Labels**:
-   - Write all labels inside SVGs in **crisp, simple, plain English**—bold 2–4 word titles + muted 1-line subtitles, pairing common everyday words (`checks`, `settings`, `reply`, `two falls from changes on the Rust side`) with exact technical terms (`ReadView`, `WAL`, `P99`, `16 KB`).
-   - Avoid fancy or overly complex wording so every diagram stays scannable in 3 seconds across slides, Markdown notes, blogs, and `print-study-pdf`.
+4. **Match the Host PDF / Document Language**:
+   - Keep diagram label language **consistent with the PDF or surrounding document**:
+     - **Chinese PDFs / docs / notes (default in Chinese contexts & default `print-study-pdf`)**: write concise, natural **Chinese** labels (no AI clichés or translationese), keeping standard English technical terms, metrics, and error codes intact (`ReadView`, `WAL`, `P99`, `16 KB`, `ERROR 1213`).
+     - **English PDFs / docs (e.g., `print-study-pdf` with explicit `use english`)**: write crisp, simple **plain English** labels—common everyday words + exact technical terms, bold 2–4 word titles + muted 1-line subtitles, never ornate or wordy.
+   - Always use the cross-platform Latin + CJK font stack (`Helvetica Neue, Inter, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, STHeiti, sans-serif`) so both Chinese and English diagrams render crisply across macOS and Linux.
 
 ## Six Core Storytelling Archetypes
 
@@ -59,15 +63,16 @@ Before writing any `<svg>`, pick the archetype from [archetypes.md](./references
 
 ## End-to-End Workflow
 
-### Step 1: Pick the Archetype & Concrete Data Points
+### Step 1: Pick the Archetype, Language & Concrete Data Points
 1. Identify the **single core takeaway** the reader must grasp in 3 seconds.
-2. Select one of the 6 archetypes in [archetypes.md](./references/archetypes.md) (or inspect the closest SVG in [examples/](./examples/)).
-3. List every real name, number, threshold, or failure mode that will appear inside the figure—written in short, plain, precise English, cutting anything vague.
+2. Match the **SVG label language** to the host PDF or document (Chinese PDF/doc → concise natural Chinese + standard English tech terms; English PDF/doc or `use english` → plain, precise English).
+3. Select one of the 6 archetypes in [archetypes.md](./references/archetypes.md) (or inspect the closest SVG in [examples/](./examples/)).
+4. List every real name, number, threshold, or failure mode that will appear inside the figure—cutting anything vague.
 
 ### Step 2: Author Clean Semantic SVG
 - Standard canvas width: **`viewBox="0 0 820 H"`** (explicit `width="820" height="H"` attributes).
-- Follow exact hex colors, corner radii (`rx="14"` stage, `rx="12"` sub-zone, `rx="9"` step card, `rx="10"` dot-grid), stroke weights (`1.2–1.6px`), and font stacks in [palette-and-tokens.md](./references/palette-and-tokens.md).
-- Leave generous horizontal padding (`>= 12–16px` inside cards) and clean gutters (`>= 16px` between zones) so text never clips or collides with arrows.
+- Follow exact hex colors, corner radii (`rx="14"` stage, `rx="12"` sub-zone, `rx="9"` step card, `rx="10"` dot-grid), stroke weights (`1.2–1.6px`), and Latin + CJK font stacks in [palette-and-tokens.md](./references/palette-and-tokens.md).
+- Leave generous horizontal padding (`>= 12–16px` inside cards) and clean gutters (`>= 16px` between zones) so neither Chinese nor English labels ever clip or collide with arrows.
 
 ### Step 3: Validate & Export SVG → Retina PNG / Vector PDF
 First verify the local renderer on a new host (`python3 <skill-dir>/scripts/render_diagram.py --check-env`), then render:
@@ -85,10 +90,10 @@ python3 <skill-dir>/scripts/render_diagram.py ./figures/ -f png -z 2 -o ./assets
 
 ### Step 4: Mandatory Visual QA Before Delivery
 Always inspect every rendered `.png` using `read_file` before delivering or embedding:
-1. **Zero text collisions or clipping**: check titles vs. top-right legends, node subtitles vs. card borders, axis labels vs. data points, and lollipop captions vs. neighbors; confirm labels stay in crisp, simple English.
+1. **Zero text collisions, clipping, or language mismatch**: check titles vs. top-right legends, node subtitles vs. card borders, axis labels vs. data points, and lollipop captions vs. neighbors; confirm diagram labels match the host PDF/document language with crisp font rendering.
 2. **Exact Warm-Stone aesthetic**: confirm warm-stone mat (`#E8E5DC`), cream-white stage (`#FAF9F5`), balanced symmetry, muted organic colors, and zero shadows/heavy dark fills.
 3. **Instant 3-second clarity**: confirm a reader immediately understands the thesis, anchors, and contrast without squinting.
 
 ## Composable Workflow
-- Pair with **`print-study-pdf`** to embed Warm-Stone diagrams seamlessly into English editorial A4 monographs (`-f pdf` or automatic SVG conversion inside `print-study-pdf/scripts/build_pdf.py`).
+- Pair with **`print-study-pdf`** to embed Warm-Stone diagrams seamlessly into editorial A4 monographs, keeping diagram label language aligned with the PDF prose language (Chinese by default; plain English on `use english`).
 - Pair with **`tech-narrative`** to anchor every diagram in real engineering mechanisms, regressions, and verifiable numbers.

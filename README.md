@@ -2,7 +2,7 @@
 
 An [Agent Skill](https://agentskills.io/) that gives AI coding and writing agents one unified, publication-grade visual language for **both SVG and high-DPI Retina PNG** technical diagrams and data charts—modeled on **Anthropic Engineering's Warm-Stone editorial aesthetic**.
 
-> **Composable suite:** Pairs seamlessly with [`HelloAnner/tech-narrative`](https://github.com/HelloAnner/tech-narrative) (technical writing & causal structure) and [`HelloAnner/print-study-pdf`](https://github.com/HelloAnner/print-study-pdf) (English editorial A4 PDFs) so your prose, standalone SVG/PNG graphics, and long-form PDFs share one unmistakable visual identity.
+> **Composable suite:** Pairs seamlessly with [`HelloAnner/tech-narrative`](https://github.com/HelloAnner/tech-narrative) (technical writing & causal structure) and [`HelloAnner/print-study-pdf`](https://github.com/HelloAnner/print-study-pdf) (editorial A4 PDFs) so your prose, standalone SVG/PNG graphics, and long-form PDFs share one unmistakable visual identity and consistent language.
 
 ---
 
@@ -41,7 +41,7 @@ An [Agent Skill](https://agentskills.io/) that gives AI coding and writing agent
 
 - **SVG and PNG are pixel-identical**: every diagram is authored once as crisp, semantic vector SVG (`viewBox="0 0 820 H"`) and exported to 2×/3× Retina PNG (for Markdown, Obsidian, Notion, Feishu/Lark, slides, READMEs) or lossless vector PDF (for LaTeX / `print-study-pdf`) via [`scripts/render_diagram.py`](./scripts/render_diagram.py).
 - **Calm, recognizable Warm-Stone aesthetic**: warm stone gallery mat (`#E8E5DC`), rounded cream-white stage (`#FAF9F5`), warm oatmeal zones (`#EAE7DF`), putty dot-grid backdrops (`#D6D2C7`), and organic semantic accents (Forest Emerald `#1B7F5C`, Terracotta Crimson `#B83B35`, Soft Sky Blue `#3B76B8`, Editorial Lavender `#6D4DC7`)—zero muddy drop shadows, zero heavy dark banners, zero generic buzzword boxes.
-- **Plain, precise English labels**: short everyday wording paired with exact technical terms and direct numeric callouts—never wordy or ornate.
+- **Language aligned with the document / PDF**: diagram labels automatically match the host PDF or document language (concise natural Chinese + standard English tech terms for Chinese PDFs/docs; plain, precise English for English PDFs/docs) with one unified cross-platform Latin + CJK font stack.
 - **Built-in validation**: `render_diagram.py` verifies XML validity, explicit `viewBox`, warm-stone mat consistency, and renderer/font availability across macOS, Linux, and Windows.
 
 ---
