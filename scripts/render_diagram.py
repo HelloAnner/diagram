@@ -24,7 +24,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 
-WARM_MAT_HEX = {"#e8e5dc", "#eae7df", "#ebe8df"}
+WARM_MAT_HEX = {"#e8e6dc", "#e8e5dc", "#eae7df", "#ebe8df"}
 
 
 def _find_tool(name: str) -> str | None:
@@ -104,7 +104,7 @@ def lint_svg(svg_path: Path) -> list[str]:
     rects = [el for el in root.iter() if el.tag.endswith("rect")][:4]
     fills = {r.attrib.get("fill", "").strip().lower() for r in rects}
     if not (fills & WARM_MAT_HEX):
-        warnings.append("Outer warm-stone mat (#E8E5DC) not detected in top-level rects.")
+        warnings.append("Outer warm-stone mat (#E8E6DC / #E8E5DC) not detected in top-level rects.")
 
     # Warn against drop-shadow filters that can rasterize text or add muddy chrome
     has_shadow = any(el.tag.endswith("feDropShadow") for el in root.iter())

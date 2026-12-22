@@ -9,14 +9,14 @@ Pick the archetype whose spatial structure mirrors the reader's mental model. Co
 
 - **When to use**: Explaining an end-to-end request/data path and the specific bugs, latency traps, or invariants attached to each stage.
 - **Spatial anatomy**:
-  1. Single cream-white stage (`#FAF9F5`, `rx="14"`) inside warm-stone mat (`#E8E5DC`).
-  2. Two warm oatmeal zones (`#EAE7DF`, `rx="12"`) flanking a central unchanged neutral anchor capsule (`#EAE7DF`, `#9C978B` stroke).
-  3. Optional crisp terracotta headline pill (`#B83333`, `rx="12"`, white bold text) perched straddling the top edge of one zone.
-  4. Horizontal sequence of soft sky-blue step cards (`#EAF2FB` fill, `#3B76B8` stroke, `rx="9"`) with bold 2-word title + muted 2-line description.
-  5. **Failure Lollipops** hanging straight down from each card (`1.4px` `#B83B35` stem):
-     - **Solid crimson dot (`r="6"`, `#B83B35`)**: observed production failure or bug.
-     - **Hollow crimson ring (`r="6"`, `#EAE7DF` fill, `2px` `#B83B35` stroke)**: failure mode prevented by design.
-     - Crisp 3-line concrete caption centered directly underneath each dot.
+  1. Rounded warm-stone outer mat (`#E8E6DC`, `rx="14"`) hosting the floating top title (`#141413`) above a bright-warm stage (`#FAFAF8`, `rx="12"`).
+  2. Two borderless warm oatmeal zones (`#F2F0E8`, `rx="10"`) flanking a central unchanged neutral anchor node (`#FFFFFF`, `#D8D5CB` `1px` stroke).
+  3. Optional soft-tinted headline badge (`#F7EDE8` fill, `#B85233` bold text, `rx="8"`) — avoid loud dark blood-red solid pills.
+  4. Horizontal sequence of crisp soft-blue step cards (`#E7EEF6` fill, `#C2D6EE` `1px` stroke, `rx="8"`) with bold title + concise `>= 10.2px` description.
+  5. **Failure Lollipops** hanging straight down from each card (`1.3px` `#C45746` stem):
+     - **Solid muted-terracotta dot (`r="5.5"`, `#C45746`)**: observed production failure or bug.
+     - **Hollow ring (`r="5.5"`, `#F2F0E8` fill, `1.8px` `#C45746` stroke)**: failure mode prevented by design.
+     - Crisp 2–3 line concrete caption (`>= 10.2px`) centered directly underneath each dot.
 
 ---
 
@@ -25,13 +25,13 @@ Pick the archetype whose spatial structure mirrors the reader's mental model. Co
 
 - **When to use**: Presenting empirical time-series metrics (parity, latency, error rate, throughput) across a rollout while showing *which exact segment of the system* is being measured.
 - **Spatial anatomy**:
-  1. **Top mini-stage** (`height ~82px`, `rx="14"`): compact horizontal pipeline where the measured segment is wrapped in a soft mint box (`#E4F2EC` fill, `#1B7F5C` `1.6px` border) labeled `Hot path: measured here`, while downstream components sit neutral or in a dashed `#B8B3A6` box (`verified separately`).
-  2. **Bottom chart stage** (`rx="14"`):
-     - Clean L-axes (`#6E6B64`, `1.1px`, zero top/right spines, zero noisy gridlines).
-     - Pale emerald area wash (`#E4F2EC`) underneath a bold `2.6px` Forest Emerald (`#1B7F5C`) median/smoothed line + translucent daily scatter dots (`fill-opacity="0.42"`).
-     - Big bold endpoint/trough numbers (`16.5px` bold `#1F1E1C`) with solid dark anchor circles (`r="4.6"`).
+  1. **Top mini-stage** (`height ~82px`, `rx="12"`, `#FAFAF8`): compact horizontal pipeline where the measured segment is wrapped in a soft sage box (`#EDF3EE` fill, `#5E8A6A` `1.4px` border) labeled `Hot path: measured here`, while downstream components sit neutral or in a dashed `#C8C4B8` box (`verified separately`).
+  2. **Bottom chart stage** (`rx="12"`, `#FAFAF8`):
+     - Clean L-axes (`#73726C`, `1.0px`, zero top/right spines, whisper `#E5E2D9` horizontal guides).
+     - Pale sage area wash (`#EDF3EE`) underneath a bold `2.4px` Warm Sage-Olive (`#5E8A6A`) median/smoothed line + translucent daily scatter dots (`fill-opacity="0.45"`).
+     - Big bold endpoint/trough numbers (`16.5px` bold `#141413`) with solid dark anchor circles (`r="4.5"`).
      - Hairline leader-line annotations explaining inflections and regressions honestly (`Indexes roll out`, `Two dips from missing index`).
-     - Warm oatmeal legend pill (`#EAE7DF`) + **bottom phase bar** below the x-axis showing traffic/scope phases (`Canary` → `Full production cluster`).
+     - Warm oatmeal legend pill (`#F2F0E8`) + **bottom phase bar** below the x-axis showing traffic/scope phases (`Canary` → `Full production cluster`).
 
 ---
 

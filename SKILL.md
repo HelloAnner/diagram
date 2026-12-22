@@ -2,10 +2,12 @@
 name: diagram
 description: >-
   Design and render unified Warm-Stone Editorial SVG diagrams and crisp Retina
-  PNG charts modeled on Anthropic Engineering's publication visual language
-  (warm-stone gallery mat #E8E5DC, rounded cream-white stage #FAF9F5, warm
-  oatmeal sub-zones #EAE7DF, muted forest emerald, terracotta crimson, sky
-  blue, and soft lavender accents; zero drop shadows, zero dark banners, zero
+  PNG charts modeled directly on Anthropic Research's `working-with-ai` visual
+  language (rounded warm-stone gallery mat #E8E6DC with spacious top title band,
+  bright-warm rounded inner stage #FAFAF8, borderless soft tint bands #F7EDE8 /
+  #E7EEF6 / #EDF3EE / #F2F0E8, and <= 2 restrained organic accents per figure:
+  Anthropic Clay #D97757, Cobalt Blue #3987E5, Muted Fig #C46686, Warm Sage-Olive
+  #5E8A6A; zero drop shadows, zero heavy dark/blood-red pill headers, zero
   buzzword boxes). Use whenever creating technical diagrams, architecture
   diagrams, request/data pipelines, state-space or coverage matrices,
   before/after parallel comparisons, nested feedback loops, annotated
@@ -22,29 +24,32 @@ description: >-
 
 # Warm-Stone Editorial SVG & PNG Diagrams (`diagram`)
 
-A single source of truth for **publication-grade technical diagrams and data charts** in both **SVG** and **high-DPI Retina PNG** (plus lossless vector PDF), engineered to guarantee identical, calm, Anthropic-Engineering-grade visual craft across every agent and machine.
+A single source of truth for **publication-grade technical diagrams and data charts** in both **SVG** and **high-DPI Retina PNG** (plus lossless vector PDF), aligned directly to **Anthropic Research's `working-with-ai` editorial visual language** across every agent and machine.
 
 > **One Source, Two Formats (SVG & PNG Identical):** Always author the diagram as **clean, semantic vector SVG** first, then export crisp Retina PNG (`-f png -z 2`) and/or vector PDF (`-f pdf` or `-f both`) via [render_diagram.py](./scripts/render_diagram.py). Never fall back to mismatched raster generators or unstyled raw charts—both `.svg` and `.png` outputs stay 100% unified in Warm-Stone Editorial style.
 
 ## Signature Visual Identity (Non-Negotiable Rules)
 
-1. **Warm-Stone Gallery Mat + Cream-White Rounded Stage**:
-   - Every graphic starts with a flat **Warm Stone outer mat (`#E8E5DC`)** (`14–16px` margin on all four sides) framing one or more **Cream-White rounded inner stages (`#FAF9F5`, `rx="14"`)**.
-   - Grouped regions inside the stage sit on **Warm Oatmeal (`#EAE7DF`, `rx="12"`)**; dot-grid state spaces and baseline comparison backdrops sit on **Warm Putty (`#D6D2C7`, `rx="10"`)**.
-   - **Zero drop shadows (`feDropShadow`), zero dark/black header bars, zero neon gradients, and zero heavy outer strokes.**
-2. **Calm, Organic Semantic Palette** (full token table in [palette-and-tokens.md](./references/palette-and-tokens.md)):
-   - **Warm Charcoal Ink**: `#1F1E1C` (bold headings, key anchors) & **Muted Stone**: `#6E6B64` (subtitles, axes, arrows)
-   - **Forest Emerald**: `#1B7F5C` + soft mint `#E4F2EC` (verified paths, matches, primary trend lines, tested islands)
-   - **Terracotta Crimson**: `#B83B35` / `#B83333` pill / `#C85A3E` bars (bugs, regressions, failure lollipops, missed cases, surge bars)
-   - **Soft Sky Blue**: `#3B76B8` + `#EAF2FB` fill (active/new system stages, target architecture steps)
-   - **Editorial Lavender**: `#6D4DC7` + `#F2EEFD` fill (agents, automation wrappers, control layers)
-3. **One Clear Story Per Figure — Zero Buzzword Boxes**:
+1. **Rounded Warm-Stone Mat (`#E8E6DC`) + Top Title Band + Bright-Warm Stage (`#FAFAF8`)**:
+   - Every graphic starts with a **rounded Warm Stone outer gallery mat (`#E8E6DC`, `rx="14"`)** that pairs seamlessly with Anthropic's `#FAF9F5` warm ivory digital paper.
+   - **Float the main figure title inside the top mat band** (`y="34"`–`38"`, `15–16px` bold `#141413`) with generous breathing room—never cramp the title against the inner card border.
+   - Place one or more **bright-warm rounded inner stages (`#FAFAF8`, `rx="12"`)** below the title band (`x="16"`, `16px` side/bottom margin).
+   - Group regions using **borderless soft tint bands** (`#F7EDE8` clay tint, `#E7EEF6` blue tint, `#EDF3EE` sage tint, `#F2F0E8` warm oatmeal) and whisper hairlines (`#D8D5CB`, `0.8–1.0px`) instead of three layers of thick colored borders.
+   - **Zero drop shadows (`feDropShadow`), zero heavy dark/blood-red solid pill headers perched on boxes, zero high-saturation purple pills, and zero neon gradients.**
+2. **Restrained Organic Palette — Strict `<= 2` Accents Per Figure** (full token table in [palette-and-tokens.md](./references/palette-and-tokens.md)):
+   - **Warm Charcoal Ink Ramp**: `#141413` (titles, big anchor numbers) · `#3A3935` (node body text) · `#73726C` (subtitles, axes, arrows, neutral baseline bars)
+   - **Anthropic Clay (Primary Highlight)**: `#D97757` (`#B85233` dark text) + `#F7EDE8` tint band (core thesis, evolution arrows, focal data points)
+   - **Cobalt Blue (Contrast / Flow)**: `#3987E5` (`#2463AE` dark text) + `#E7EEF6` tint band (active pipeline steps, comparison track, business/secondary series)
+   - **Muted Fig / Soft Terracotta (Risk / Cut / Failure)**: `#C46686` / `#C45746` + `#F8ECEF` / `#FAF0EE` tint (failure lollipops, cost cuts, regressions—replaces harsh `#B83333`)
+   - **Warm Sage-Olive (Verified / Final)**: `#5E8A6A` / `#788C5D` (`#3B6147` dark text) + `#EDF3EE` tint band (verified paths, final converged architecture, safe islands, median curves)
+   - **Discipline**: Every figure uses **at most 2 organic accent colors + warm neutral grays** (e.g., Clay + Cobalt Blue, or Sage-Olive + Clay). Never mix 4–5 bright colors on one canvas.
+3. **One Clear Story Per Figure — Readable Scale (`>= 10.2px`) & Zero Buzzword Boxes**:
    - Never draw generic boxes labeled `Core Engine`, `Smart Hub`, or `Data Loop`.
-   - Every node, lollipop, dot, and annotation must carry **concrete domain signal**: exact component names, byte offsets, latencies, failure modes, counts, or thresholds (`A 1M limit read as 200K`, `20 options make over a million combinations`, `24% → 99.6%`).
-   - Prefer **direct labeling** (big bold endpoint numbers, inline leader-line callouts, concrete 2-line captions under failure pins) over legend hunting.
+   - Every node, lollipop, dot, and annotation must carry **concrete domain signal**: exact component names, latencies, failure modes, counts, or thresholds (`347 ms`, `64Mi OOM (69 s)`, `¥28,080 → ¥1,656`).
+   - Keep minimum text size at **`>= 10.2px`** on an `820px` canvas (at most 1 bold title + 2 concise short lines per card), with generous internal padding so figures breathe effortlessly.
 4. **Match the Host PDF / Document Language**:
    - Keep diagram label language **consistent with the PDF or surrounding document**:
-     - **Chinese PDFs / docs / notes (default in Chinese contexts & default `print-study-pdf`)**: write concise, natural **Chinese** labels (no AI clichés or translationese), keeping standard English technical terms, metrics, and error codes intact (`ReadView`, `WAL`, `P99`, `16 KB`, `ERROR 1213`).
+     - **Chinese PDFs / docs / notes (default in Chinese contexts & default `print-study-pdf`)**: write concise, natural **Chinese** labels (no AI clichés or translationese), keeping standard English technical terms, metrics, and error codes intact (`ReadView`, `WAL`, `P99`, `16 KB`, `ENOTCONN`).
      - **English PDFs / docs (e.g., `print-study-pdf` with explicit `use english`)**: write crisp, simple **plain English** labels—common everyday words + exact technical terms, bold 2–4 word titles + muted 1-line subtitles, never ornate or wordy.
    - Always use the cross-platform Latin + CJK font stack (`Helvetica Neue, Inter, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, STHeiti, sans-serif`) so both Chinese and English diagrams render crisply across macOS and Linux.
 
@@ -54,25 +59,26 @@ Before writing any `<svg>`, pick the archetype from [archetypes.md](./references
 
 | Archetype | Reference Example | Best Used When Explaining... |
 | :--- | :--- | :--- |
-| **A. Annotated Pipeline + Failure Lollipops** | [01-pipeline-lollipops.svg](./examples/01-pipeline-lollipops.svg) | Request/data lifecycles, system paths, and concrete failure modes along each step (solid crimson dot = observed bug; hollow ring = prevented risk) |
+| **A. Annotated Pipeline + Failure Lollipops** | [01-pipeline-lollipops.svg](./examples/01-pipeline-lollipops.svg) | Request/data lifecycles, system paths, and concrete failure modes along each step (solid muted-clay dot = observed bug; hollow ring = prevented risk) |
 | **B. Two-Tier Context Strip + Time-Series Chart** | [02-timeseries-context.svg](./examples/02-timeseries-context.svg) | Rollout curves, parity/latency trajectories over time, showing *which pipeline slice* is measured on top and honest regressions/phases below |
 | **C. State-Space / Coverage Dot-Grid Matrix** | [03-dotgrid-matrix.svg](./examples/03-dotgrid-matrix.svg) | Combinatorial explosion, test coverage blind spots, lock/key-space contention, or clustering bugs from raw noise |
-| **D. Aligned Parallel Tracks + Diff Zoom** | [04-parallel-diff.svg](./examples/04-parallel-diff.svg) | Old vs. new pipelines, partial vs. full migrations, boundary crossings, or pinpointing exact checkpoint/byte-offset divergence |
+| **D. Aligned Parallel Tracks / Clean Arrow Comparisons** | [04-parallel-diff.svg](./examples/04-parallel-diff.svg) | Old vs. new pipelines, stack comparisons with borderless tint bands, role/architecture shifts (clean clay arrows without box clutter), or checkpoint diff zoom |
 | **E. Nested Multi-Timescale Feedback Loops** | [05-nested-loops.svg](./examples/05-nested-loops.svg) | Layered control loops (Inner/Outer/Memory), architectural shells, and dim-and-focus zoom-in progressions |
-| **F. Small-Multiples Sparklines & Terracotta Bars** | [06-small-multiples.svg](./examples/06-small-multiples.svg) | Before/after performance outcomes (CPU, memory, latency deltas) or clean growth/throughput bar charts |
+| **F. Small-Multiples Sparklines & Grouped Organic Bars** | [06-small-multiples.svg](./examples/06-small-multiples.svg) | Before/after performance outcomes (CPU, memory, latency deltas) or clean direct-labeled horizontal/vertical bar charts (Cobalt Blue, Fig, Clay, Warm Gray) |
 
 ## End-to-End Workflow
 
-### Step 1: Pick the Archetype, Language & Concrete Data Points
+### Step 1: Pick the Archetype, Palette Pair (<= 2 Accents), Language & Concrete Data Points
 1. Identify the **single core takeaway** the reader must grasp in 3 seconds.
-2. Match the **SVG label language** to the host PDF or document (Chinese PDF/doc → concise natural Chinese + standard English tech terms; English PDF/doc or `use english` → plain, precise English).
-3. Select one of the 6 archetypes in [archetypes.md](./references/archetypes.md) (or inspect the closest SVG in [examples/](./examples/)).
-4. List every real name, number, threshold, or failure mode that will appear inside the figure—cutting anything vague.
+2. Pick **at most 2 organic accent colors** (e.g., `Clay + Cobalt Blue` or `Sage-Olive + Clay`) plus warm grays.
+3. Match the **SVG label language** to the host PDF or document (Chinese PDF/doc → concise natural Chinese + standard English tech terms; English PDF/doc or `use english` → plain, precise English).
+4. Select one of the 6 archetypes in [archetypes.md](./references/archetypes.md) and list every real name, number, threshold, or failure mode.
 
 ### Step 2: Author Clean Semantic SVG
 - Standard canvas width: **`viewBox="0 0 820 H"`** (explicit `width="820" height="H"` attributes).
-- Follow exact hex colors, corner radii (`rx="14"` stage, `rx="12"` sub-zone, `rx="9"` step card, `rx="10"` dot-grid), stroke weights (`1.2–1.6px`), and Latin + CJK font stacks in [palette-and-tokens.md](./references/palette-and-tokens.md).
-- Leave generous horizontal padding (`>= 12–16px` inside cards) and clean gutters (`>= 16px` between zones) so neither Chinese nor English labels ever clip or collide with arrows.
+- Start with rounded outer mat `<rect x="0" y="0" width="820" height="H" rx="14" fill="#E8E6DC"/>`, place the main title in the top mat band (`y="35"`, `15.5px` bold `#141413`), and start the bright-warm inner stage at `y="52"` (`rx="12"`, `fill="#FAFAF8"`).
+- Follow exact hex colors, hairline strokes (`0.9–1.1px`), soft tint bands, and `>= 10.2px` typography scale in [palette-and-tokens.md](./references/palette-and-tokens.md).
+- Leave generous horizontal padding (`>= 14–16px` inside cards) and clean gutters (`>= 16–20px` between zones).
 
 ### Step 3: Validate & Export SVG → Retina PNG / Vector PDF
 First verify the local renderer on a new host (`python3 <skill-dir>/scripts/render_diagram.py --check-env`), then render:
@@ -90,10 +96,10 @@ python3 <skill-dir>/scripts/render_diagram.py ./figures/ -f png -z 2 -o ./assets
 
 ### Step 4: Mandatory Visual QA Before Delivery
 Always inspect every rendered `.png` using `read_file` before delivering or embedding:
-1. **Zero text collisions, clipping, or language mismatch**: check titles vs. top-right legends, node subtitles vs. card borders, axis labels vs. data points, and lollipop captions vs. neighbors; confirm diagram labels match the host PDF/document language with crisp font rendering.
-2. **Exact Warm-Stone aesthetic**: confirm warm-stone mat (`#E8E5DC`), cream-white stage (`#FAF9F5`), balanced symmetry, muted organic colors, and zero shadows/heavy dark fills.
-3. **Instant 3-second clarity**: confirm a reader immediately understands the thesis, anchors, and contrast without squinting.
+1. **Zero text collisions, clipping, or tiny cramped text**: check mat title, card subtitles (`>= 10.2px`), axis labels, and lollipop captions; confirm diagram labels match the host PDF/document language.
+2. **Exact Anthropic Warm-Stone craft**: confirm rounded `#E8E6DC` mat + floating top title + `#FAFAF8` bright-warm stage, `<= 2` organic accents, borderless soft tint bands, zero heavy dark pills, and zero drop shadows.
+3. **Instant 3-second clarity**: confirm a reader immediately grasps the thesis, anchors, and contrast without squinting.
 
 ## Composable Workflow
-- Pair with **`print-study-pdf`** to embed Warm-Stone diagrams seamlessly into editorial A4 monographs, keeping diagram label language aligned with the PDF prose language (Chinese by default; plain English on `use english`).
+- Pair with **`print-study-pdf`** to embed rounded Warm-Stone diagrams seamlessly onto Anthropic's `#FAF9F5` warm ivory digital PDF pages, keeping diagram label language aligned with the PDF prose language (Chinese by default; plain English on `use english`).
 - Pair with **`tech-narrative`** to anchor every diagram in real engineering mechanisms, regressions, and verifiable numbers.

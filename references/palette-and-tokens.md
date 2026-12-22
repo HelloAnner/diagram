@@ -1,38 +1,44 @@
-# Warm-Stone Editorial Palette, Typography & Geometry Tokens
+# Warm-Stone Editorial Palette, Typography & Geometry Tokens (Anthropic `working-with-ai` Aligned)
 
-Every SVG and exported PNG produced by `diagram` must adhere strictly to these tokens so diagrams stay visually unified across all projects, documents, and machines.
+Every SVG and exported PNG/PDF produced by `diagram` must adhere strictly to these tokens so diagrams stay visually unified across all projects, documents, and machines—and harmonize effortlessly with `print-study-pdf`'s `#FAF9F5` Warm Ivory canvas.
 
 ---
 
-## 1. Exact Color Palette
+## 1. Exact Color Palette (Sampled from Anthropic `working-with-ai`)
 
-### Surfaces & Gallery Frames
+### Three-Tier Warm Surfaces & Gallery Frames
 | Token | Hex | Usage |
 | :--- | :--- | :--- |
-| `mat` | `#E8E5DC` | Outer square gallery mat (`14–16px` padding around stage card) |
-| `stage` | `#FAF9F5` | Inner rounded stage card (`rx="14"`–`16"`, flat edge—no stroke, no shadow) |
-| `panel` | `#EAE7DF` | Warm oatmeal grouped sub-zones (`Input path`, `Output path`, legend pills, phase bars) |
-| `putty` | `#D6D2C7` | Deep warm stone backdrop for dot-grid state spaces, legacy/baseline areas, wide phase bars |
-| `card-white` | `#FFFFFF` | High-contrast neutral pills, emerald checked islands, inner loop frames |
+| `page-ivory` *(host)* | `#FAF9F5` | Host PDF / web digital canvas (`--color-gray-050`) |
+| `mat` | `#E8E6DC` | Rounded outer gallery mat (`rx="14"`, hosts top title band + `16px` side/bottom inset) |
+| `stage` | `#FAFAF8` | Bright-warm rounded inner stage card (`rx="12"`, flat edge—no stroke, no shadow) |
+| `panel` | `#F2F0E8` | Borderless warm oatmeal neutral sub-zones, legend pills, phase strips |
+| `putty` | `#E2DFD5` | Warm putty backdrop for dot-grid state spaces, legacy/baseline comparison bars |
+| `card-white` | `#FFFFFF` | Crisp elevated neutral step cards inside oatmeal or tinted bands |
 
-### Warm Ink, Strokes & Dividers
+### Warm Ink, Hairlines & Dividers
 | Token | Hex | Usage |
 | :--- | :--- | :--- |
-| `ink-primary` | `#1F1E1C` | Bold headings, node titles, big direct chart numbers, primary anchor dots |
-| `ink-secondary` | `#5C5A54` | Subtitles inside nodes, secondary annotations, dashed footprint outlines |
-| `ink-muted` | `#6E6B64` | Zone qualifiers (`before the model`), axis lines, arrows, directional hints |
-| `stroke-stone` | `#9C978B` | Neutral capsule borders (`Model`, `B+Tree`), leader lines |
-| `stroke-subtle` | `#B8B3A6` | Dashed separate-verification boxes, putty panel outlines |
-| `dot-muted` | `#A6A194` | Background dot-grid points (`r="1.8"`) |
-| `grid-hairline` | `#E4E0D6` | Whisper horizontal guide lines on bar/sparkline charts |
+| `ink-primary` | `#141413` | Mat top title, bold headings, node titles, big direct chart anchor numbers |
+| `ink-secondary` | `#3A3935` | Node body text, primary descriptions, direct bar labels |
+| `ink-muted` | `#73726C` | Subtitles, zone qualifiers, axes, arrows, neutral comparison bars |
+| `stroke-hairline` | `#D8D5CB` | Quiet `0.9–1.0px` neutral card outlines (replaces heavy dark borders) |
+| `stroke-subtle` | `#C8C4B8` | Dashed boundaries, putty panel outlines, leader lines |
+| `dot-muted` | `#B8B4A8` | Background dot-grid points (`r="1.8"`) |
+| `grid-hairline` | `#E5E2D9` | Whisper horizontal/vertical guide lines on scatter & bar charts |
 
-### Semantic Editorial Accents
-| Role | Primary Hex | Soft Fill / Area Hex | Usage |
-| :--- | :--- | :--- | :--- |
-| **Forest Emerald** | `#1B7F5C` (`#145C42` dark label) | `#E4F2EC` | Verified paths, matching checks, 7-day median curves, emerald area fill, tested islands |
-| **Terracotta Crimson** | `#B83B35` (`#B83333` pill, `#C85A3E` bars) | `#FBEAE9` (rare) | Failure lollipops (solid = bug, hollow = prevented/missed), diffs, terracotta bar charts |
-| **Soft Sky Blue** | `#3B76B8` | `#EAF2FB` (node) / `#7BAAD8` (area) | Active/new system steps, target pipeline modules, post-migration area fill |
-| **Editorial Lavender** | `#6D4DC7` | `#F2EEFD` | Autonomous agents, orchestration layers, automated test/policy wrappers |
+### Organic Semantic Accents (Strict Rule: `<= 2` Accents Per Figure)
+| Role | Primary Hex | Dark Text Hex | Soft Tint Band Hex | Usage |
+| :--- | :--- | :--- | :--- | :--- |
+| **Anthropic Clay** *(Signature)* | `#D97757` | `#B85233` | `#F7EDE8` | Core takeaway, focal nodes, evolution arrows, highlight scatter points/bars |
+| **Cobalt Blue** *(Contrast / Flow)* | `#3987E5` (`#5C8DC4` softer) | `#2463AE` | `#E7EEF6` | Active pipeline steps, business/secondary track, output expansion bars |
+| **Muted Fig / Soft Terracotta** *(Risk / Cut)* | `#C46686` / `#C45746` | `#9F3F5E` / `#A84233` | `#F8ECEF` / `#FAF0EE` | Observed failure lollipops, cost-cut bars, regressions (replaces harsh `#B83333`) |
+| **Warm Sage-Olive** *(Verified / Final)* | `#5E8A6A` / `#788C5D` | `#3B6147` | `#EDF3EE` | Verified paths, converged final architecture, safe islands, median curves |
+
+> **Single-Figure Color Discipline:** Never put 4–5 bright accents on one canvas. Choose **one pair** + warm grays:
+> - Evolution / Comparison: `Clay (#D97757)` + `Sage-Olive (#5E8A6A)` (or `Cobalt Blue #3987E5`)
+> - Pipeline + Failures: `Cobalt Blue (#3987E5)` + `Soft Terracotta (#C45746)`
+> - Quantitative Breakdown: `Cobalt Blue (#3987E5)` + `Clay (#D97757)` (+ `Fig #C46686` only when 3 distinct series exist) + `Warm Gray (#73726C)`
 
 ---
 
@@ -40,24 +46,24 @@ Every SVG and exported PNG produced by `diagram` must adhere strictly to these t
 
 Use a standard canvas width of **`820px`** (`viewBox="0 0 820 H"` with explicit `width="820" height="H"`):
 
-- **Outer mat inset**: `16px` on top, bottom, left, right (`stage` starts at `x="16" y="16" width="788"`).
+- **Rounded outer mat**: `<rect x="0" y="0" width="820" height="H" rx="14" fill="#E8E6DC"/>`
+- **Top title band inside mat**: `48–56px` tall (`title` at `y="34"`–`36"`, optional subtle subtitle on right or underneath); inner stage starts at `x="16" y="52" width="788"`.
 - **Stacked multi-stage gap** (e.g., Archetype B top strip + bottom chart): `14px` vertical mat strip showing between stages.
 - **Corner radii**:
-  - Inner stage card: `rx="14"`
-  - Oatmeal grouped sub-zone / lavender wrapper: `rx="12"`
-  - Putty dot-grid matrix: `rx="10"`
-  - Step cards (`#EAF2FB`) / inner boxes: `rx="9"` or `rx="8"`
-  - Emerald checked islands / small pills / legend box: `rx="6"`–`7"`
-  - Perched top alert pill (`#B83333`): `rx="12"` (`height="24"`)
-- **Stroke weights**:
-  - Main curve / trend line: `2.4px–2.6px` (`stroke-linecap="round"`)
-  - Highlighted emerald context box / checked island / hollow crimson ring: `1.6px–2.0px`
-  - Step cards, arrows, lollipop stems: `1.3px–1.4px`
-  - Axes, leader lines, dashed dividers: `1.0px–1.2px`
+  - Outer gallery mat: `rx="14"`
+  - Inner stage card (`#FAFAF8`): `rx="12"`
+  - Borderless soft tint band / sub-zone: `rx="10"`
+  - Step cards (`#FFFFFF` / soft tinted): `rx="8"`
+  - Small inline badges / bar tips: `rx="4"`–`6"`
+- **Stroke weights** (lighter and calmer):
+  - Main chart trend line: `2.2px–2.5px` (`stroke-linecap="round"`)
+  - Primary focal card / converged zone outline: `1.3px–1.5px`
+  - Standard step cards, arrows, lollipop stems: `0.9px–1.2px`
+  - Axes, leader lines, whisper gridlines: `0.8px–1.0px`
 - **Padding & Gutters**:
-  - Minimum `12–16px` horizontal padding inside every rounded box containing text.
-  - Minimum `16–20px` gutter between side-by-side panels.
-  - Zero `feDropShadow` filters; zero heavy dark/black title bars.
+  - Minimum `14–16px` horizontal padding inside every rounded box containing text.
+  - Minimum `16–20px` gutter between side-by-side zones.
+  - **Zero** `feDropShadow` filters, **zero** heavy dark/black or blood-red solid pill headers perched on boxes.
 
 ---
 
@@ -68,28 +74,33 @@ Use a standard canvas width of **`820px`** (`viewBox="0 0 820 H"` with explicit 
 
 | Element | Font Size | Weight | Color |
 | :--- | :--- | :--- | :--- |
-| Panel / Section Heading | `13.0px–13.5px` | `700` | `#1F1E1C` |
-| Group Zone Title | `12.2px–12.5px` | `700` (+ `400` `#6E6B64` qualifier) | `#1F1E1C` |
-| Big Direct Chart Anchor (`24%`, `99.6%`) | `16.0px–17.5px` | `700` | `#1F1E1C` |
-| Step Card Title / Bold Callout | `11.0px–11.5px` | `700` | `#1F1E1C` |
-| Subtitle / Axis Label / Lollipop Caption | `9.8px–10.8px` | `400` or `600` | `#5C5A54` or `#1F1E1C` |
-| Micro Edge Label / Pill Tag | `9.5px–10.2px` | `400` or `700` | `#6E6B64` or `#FFFFFF` |
+| Mat Top Title | `15.0px–16.0px` | `700` | `#141413` |
+| Zone / Panel Heading | `12.0px–12.8px` | `700` (+ `400` `#73726C` qualifier) | `#141413` |
+| Big Direct Chart Anchor (`347 ms`, `55%`) | `15.5px–18.0px` | `700` | `#141413` |
+| Step Card Title / Bold Callout | `11.0px–11.5px` | `700` | `#141413` |
+| Body / Subtitle / Axis / Lollipop Caption | **`10.2px–10.8px`** *(floor `10.0px`)* | `400` or `600` | `#3A3935` or `#73726C` |
+| Inline Soft Badge / Micro Annotation | `9.8px–10.2px` | `600` or `700` | Dark accent on soft tint |
 
 ### Language & Label Guidelines (Match Host PDF / Document)
-- **Consistent with document language**: Use **concise, natural Chinese + standard English technical terms** (`ReadView`, `WAL`, `P99`, `16 KB`, `ERROR 1213`) when the host PDF/document is Chinese (default in `print-study-pdf`), and **plain, everyday English + exact technical terms** when the host PDF/document is English (e.g., `use english`).
-- **Line-length budget on 820px canvas**:
-  - **Chinese labels**: keep step card titles to **3–5 Chinese chars per line** (`11.0px` bold), subtitles to **5–6 chars per line** (`9.6px`), and lollipop captions to **6–8 chars per line** (`9.8px`).
-  - **English labels**: keep step card titles to **2–3 short words across 1–2 lines** (`11.0–11.5px` bold), subtitles to **2 short lines** (`9.8px`), and lollipop captions to **2–3 compact lines** (`10.0px`).
+- **Consistent with document language**: Use **concise, natural Chinese + standard English technical terms** (`ReadView`, `WAL`, `P99`, `16 KB`, `ENOTCONN`) when the host PDF/document is Chinese (default in `print-study-pdf`), and **plain, everyday English + exact technical terms** when the host PDF/document is English (e.g., `use english`).
+- **Keep cards airy (never pack 4–5 tiny lines into one narrow card)**:
+  - Max **1 bold title + 2 concise lines** per standard card (`>= 10.2px`), letting whitespace carry visual clarity.
 
 ---
 
-## 4. Standard Arrow Marker (`<defs>`)
+## 4. Standard Arrow Markers (`<defs>`)
 
-Always use a clean open-chevron stroke marker (lighter and calmer than heavy solid triangles):
+Always use clean open-chevron stroke markers (lighter and calmer than heavy solid triangles):
 
 ```xml
 <marker id="arr-muted" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="6.5" markerHeight="5.5" orient="auto">
-  <path d="M1,1 L8.5,4 L1,7" fill="none" stroke="#6E6B64" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M1,1 L8.5,4 L1,7" fill="none" stroke="#73726C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="arr-clay" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="6.5" markerHeight="5.5" orient="auto">
+  <path d="M1,1 L8.5,4 L1,7" fill="none" stroke="#D97757" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="arr-sage" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="6.5" markerHeight="5.5" orient="auto">
+  <path d="M1,1 L8.5,4 L1,7" fill="none" stroke="#5E8A6A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </marker>
 ```
 
