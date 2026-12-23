@@ -13,7 +13,7 @@ Pick the archetype whose **spatial geometry** encodes the core concept from a ge
 
 - **When to use**: Explaining an end-to-end request/data path and the specific bugs, latency traps, or invariants attached to each stage.
 - **Spatial anatomy**:
-  1. Rounded warm-stone outer mat (`#E8E6DC`, `rx="14"`) hosting the floating top title (`#141413`) above a bright-warm stage (`#FAFAF8`, `rx="12"`).
+  1. Rounded warm-stone outer mat (`#E8E6DC`, `rx="14"`, headerless symmetric `16px` padding in PDFs—zero `FIG XX` eyebrows or subtitle bloat) framing a bright-warm stage (`#FAFAF8`, `rx="12"`).
   2. Two borderless warm oatmeal zones (`#F2F0E8`, `rx="10"`) flanking a central unchanged neutral anchor node (`#FFFFFF`, `#D8D5CB` `1px` stroke).
   3. Optional soft-tinted headline badge (`#F7EDE8` fill, `#B85233` bold text, `rx="8"`) — avoid loud dark blood-red solid pills.
   4. Horizontal sequence of crisp soft-blue step cards (`#E7EEF6` fill, `#C2D6EE` `1px` stroke, `rx="8"`) with bold title + concise `>= 10.2px` description.

@@ -10,7 +10,7 @@ Every SVG and exported PNG/PDF produced by `diagram` must adhere strictly to the
 | Token | Hex | Usage |
 | :--- | :--- | :--- |
 | `page-ivory` *(host)* | `#FAF9F5` | Host PDF / web digital canvas (`--color-gray-050`) |
-| `mat` | `#E8E6DC` | Rounded outer gallery mat (`rx="14"`, hosts top title band + `16px` side/bottom inset) |
+| `mat` | `#E8E6DC` | Rounded outer gallery mat (`rx="14"`; headerless `16px` inset in PDFs—zero `FIG XX` eyebrows/subtitles) |
 | `stage` | `#FAFAF8` | Bright-warm rounded inner stage card (`rx="12"`, flat edge—no stroke, no shadow) |
 | `panel` | `#F2F0E8` | Borderless warm oatmeal neutral sub-zones, legend pills, phase strips |
 | `putty` | `#E2DFD5` | Warm putty backdrop for dot-grid state spaces, legacy/baseline comparison bars |
@@ -47,7 +47,9 @@ Every SVG and exported PNG/PDF produced by `diagram` must adhere strictly to the
 Use a standard canvas width of **`820px`** (`viewBox="0 0 820 H"` with explicit `width="820" height="H"`):
 
 - **Rounded outer mat**: `<rect x="0" y="0" width="820" height="H" rx="14" fill="#E8E6DC"/>`
-- **Top title band inside mat**: `48–56px` tall (`title` at `y="34"`–`36"`, optional subtle subtitle on right or underneath); inner stage starts at `x="16" y="52" width="788"`.
+- **Top header policy (Zero Redundant Header Text)**:
+  - **PDF / captioned figures (default — Headerless Symmetric Mat)**: omit top title text completely so nothing duplicates `图 X` / `Figure X` below; inner stage starts at `x="16" y="16" width="788" height="H-32"`.
+  - **Standalone charts/PNGs (Single-Line Headline Only)**: `48px` top band holding **ONE** concise centered headline (`y="33"`, `15px` Bold `#141413`, `<= 14` CJK chars / `4–8` English words); inner stage starts at `x="16" y="48" width="788"`. **Strictly forbidden**: `FIG XX · ...` eyebrows and explanatory subtitle sentences under the title!
 - **Stacked multi-stage gap** (e.g., Archetype B top strip + bottom chart): `14px` vertical mat strip showing between stages.
 - **Corner radii**:
   - Outer gallery mat: `rx="14"`

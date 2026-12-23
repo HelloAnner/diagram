@@ -3,9 +3,10 @@ name: diagram
 description: >-
   Design and render unified Warm-Stone Editorial SVG diagrams and crisp Retina
   PNG charts modeled directly on Anthropic Research's `working-with-ai` visual
-  language (rounded warm-stone gallery mat #E8E6DC with spacious top title band,
-  bright-warm rounded inner stage #FAFAF8, borderless soft tint bands #F7EDE8 /
-  #E7EEF6 / #EDF3EE / #F2F0E8, and <= 2 restrained organic accents per figure:
+  language (rounded warm-stone gallery mat #E8E6DC—headerless by default in PDFs
+  with zero FIG XX eyebrows or subtitle bloat—framing a bright-warm rounded inner
+  stage #FAFAF8, borderless soft tint bands #F7EDE8 / #E7EEF6 / #EDF3EE /
+  #F2F0E8, and <= 2 restrained organic accents per figure:
   Anthropic Clay #D97757, Cobalt Blue #3987E5, Muted Fig #C46686, Warm Sage-Olive
   #5E8A6A; zero drop shadows, zero heavy dark/blood-red pill headers, zero
   buzzword boxes). Diagrams MUST be true visual-spatial encoding—producing a
@@ -39,10 +40,12 @@ A single source of truth for **publication-grade technical diagrams and data cha
    - **The Squint / Blur Test (眯眼去字检验)**: Blur or mentally erase all text inside the figure. Can you *still* see the core claim in 2 seconds from geometry alone (e.g., an 80/20 bypass split, a 17× bar drop, an upward scatter trend, a wall blocking a syscall, an island of tested dots inside a sea of missed ones)? If blurring leaves only "three identical boxes filled with lines of text", redesign before rendering.
    - **Labels are anchors, not paragraphs**: Text inside a diagram exists strictly to anchor visual elements (short 2–6 word labels + exact numbers/units like `347 ms`, `80%`, `14–17×`), never 3–4 full descriptive sentences per card.
 
-1. **Rounded Warm-Stone Mat (`#E8E6DC`) + Top Title Band + Bright-Warm Stage (`#FAFAF8`)**:
+1. **Rounded Warm-Stone Mat (`#E8E6DC`) + Zero Redundant Header Text + Bright-Warm Stage (`#FAFAF8`)**:
    - Every graphic starts with a **rounded Warm Stone outer gallery mat (`#E8E6DC`, `rx="14"`)** that pairs seamlessly with Anthropic's `#FAF9F5` warm ivory digital paper.
-   - **Float the main figure title inside the top mat band** (`y="34"`–`38"`, `15–16px` bold `#141413`) with generous breathing room—never cramp the title against the inner card border.
-   - Place one or more **bright-warm rounded inner stages (`#FAFAF8`, `rx="12"`)** below the title band (`x="16"`, `16px` side/bottom margin).
+   - **STRICTLY BAN redundant multi-line SVG top headers (严禁图顶三件套冗余文字)**: NEVER put `FIG 04 · ENGLISH KICKER` eyebrows, duplicate figure numbers, long colon-stuffed titles, or explanatory subtitle sentences in the top mat!
+     - **Embedded in a PDF / captioned document (`print-study-pdf`) — Headerless Symmetric Mat (default)**: omit the SVG title band entirely (`stage` starts directly at `x="16" y="16"`, `16px` uniform mat padding on all 4 sides) so nothing duplicates the `图 X` / `Figure X` caption below.
+     - **Standalone PNG / data chart**: allow **at most ONE ultra-short centered headline** (`<= 14` Chinese chars / `4–8` English words, `15px` bold `#141413` at `y="33"`, stage at `y="48"`)—zero eyebrow above it, zero subtitle sentence below it.
+   - Place one or more **bright-warm rounded inner stages (`#FAFAF8`, `rx="12"`)** inside the mat (`x="16"`, `16px` side/bottom margin).
    - Group regions using **borderless soft tint bands** (`#F7EDE8` clay tint, `#E7EEF6` blue tint, `#EDF3EE` sage tint, `#F2F0E8` warm oatmeal) and whisper hairlines (`#D8D5CB`, `0.8–1.0px`) instead of three layers of thick colored borders.
    - **Zero drop shadows (`feDropShadow`), zero heavy dark/blood-red solid pill headers perched on boxes, zero high-saturation purple pills, and zero neon gradients.**
 2. **Restrained Organic Palette — Strict `<= 2` Accents Per Figure** (full token table in [palette-and-tokens.md](./references/palette-and-tokens.md)):
@@ -85,7 +88,9 @@ Before writing any `<svg>`, pick the archetype from [archetypes.md](./references
 
 ### Step 2: Author Clean Semantic SVG
 - Standard canvas width: **`viewBox="0 0 820 H"`** (explicit `width="820" height="H"` attributes).
-- Start with rounded outer mat `<rect x="0" y="0" width="820" height="H" rx="14" fill="#E8E6DC"/>`, place the main title in the top mat band (`y="35"`, `15.5px` bold `#141413`), and start the bright-warm inner stage at `y="52"` (`rx="12"`, `fill="#FAFAF8"`).
+- Start with rounded outer mat `<rect x="0" y="0" width="820" height="H" rx="14" fill="#E8E6DC"/>`:
+  - **For PDF / captioned figures (default)**: headerless symmetric mat — start the bright-warm inner stage directly at `x="16" y="16"` (`height="H-32"`, `rx="12"`, `fill="#FAFAF8"`).
+  - **For standalone charts/PNGs needing a title**: ONE concise centered headline (`y="33"`, `15px` bold `#141413`, `<= 14` CJK chars / `4–8` English words) and start the stage at `y="48"`. NEVER add `FIG XX` eyebrows or subtitle sentences!
 - Follow exact hex colors, hairline strokes (`0.9–1.1px`), soft tint bands, and `>= 10.2px` typography scale in [palette-and-tokens.md](./references/palette-and-tokens.md).
 - Leave generous horizontal padding (`>= 14–16px` inside cards) and clean gutters (`>= 16–20px` between zones).
 
@@ -107,7 +112,7 @@ python3 <skill-dir>/scripts/render_diagram.py ./figures/ -f png -z 2 -o ./assets
 Always inspect every rendered `.png` using `read_file` before delivering or embedding:
 1. **True Visualization Gate (Squint / Blur Test — Pass/Fail)**: Squint at the image so text blurs out. Does the geometry alone (positions, bar/bubble proportions, forks, walls, nesting, dot density, arrows) express a distinct visual concept that prose cannot? Reject and redesign any "text-in-boxes" layout where cards merely restate article paragraphs.
 2. **Zero text collisions, clipping, or tiny cramped text**: check mat title, card subtitles (`>= 10.2px`), axis labels, and lollipop captions; confirm diagram labels match the host PDF/document language.
-3. **Exact Anthropic Warm-Stone craft**: confirm rounded `#E8E6DC` mat + floating top title + `#FAFAF8` bright-warm stage, `<= 2` organic accents, borderless soft tint bands, zero heavy dark pills, and zero drop shadows.
+3. **Exact Anthropic Warm-Stone craft & Zero Redundant Header**: confirm rounded `#E8E6DC` mat + `#FAFAF8` bright-warm stage, **ZERO** `FIG XX` eyebrows or subtitle sentences duplicating the caption (headerless symmetric mat for PDFs, or at most one short thesis line for standalone charts), `<= 2` organic accents, borderless soft tint bands, zero heavy dark pills, and zero drop shadows.
 4. **Instant 3-second clarity**: confirm a reader immediately grasps the thesis, anchors, and contrast without squinting.
 
 ## Composable Workflow
