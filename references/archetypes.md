@@ -1,6 +1,10 @@
 # Six Warm-Stone Storytelling Archetypes (Design Blueprints)
 
-Pick the archetype whose spatial structure mirrors the reader's mental model. Complete, verified `.svg` implementations of all six archetypes live in [`../examples/`](../examples/).
+Pick the archetype whose **spatial geometry** encodes the core concept from a genuinely visual angle—NEVER dump paragraphs into equal-sized boxes ("text-in-boxes" / 文字换皮堆砌). Complete, verified `.svg` implementations of all six archetypes live in [`../examples/`](../examples/).
+
+> **Visual-Encoding Check Before Picking an Archetype:**
+> - **Wrong (Text-in-Boxes)**: Three equal columns each holding 3 stacked boxes full of bullet sentences summarizing Section 1, 2, 3. That just wraps prose in borders.
+> - **Right (Visual Perspective)**: Map the concept onto **geometry**—a 2D scatter/quadrant, proportional bar/bubble magnitudes, a traffic fork (`80%` bypass vs. `20%` compute), a hard kernel wall separating untrusted syscalls from the host, aligned tracks pinpointing exact byte divergence, or a dot-grid exposing untested blind spots. Text only *anchors* the visual structure.
 
 ---
 

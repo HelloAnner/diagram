@@ -8,7 +8,10 @@ description: >-
   #E7EEF6 / #EDF3EE / #F2F0E8, and <= 2 restrained organic accents per figure:
   Anthropic Clay #D97757, Cobalt Blue #3987E5, Muted Fig #C46686, Warm Sage-Olive
   #5E8A6A; zero drop shadows, zero heavy dark/blood-red pill headers, zero
-  buzzword boxes). Use whenever creating technical diagrams, architecture
+  buzzword boxes). Diagrams MUST be true visual-spatial encoding—producing a
+  concept from a distinct visual angle (position, proportion, scale, topology,
+  alignment, density, or flow)—NEVER text-in-boxes or a repackaged prose
+  summary (图是可视化的体现，不是文字的堆砌，是另一个可视化的角度产出概念，不是把文字换一个方式表达). Use whenever creating technical diagrams, architecture
   diagrams, request/data pipelines, state-space or coverage matrices,
   before/after parallel comparisons, nested feedback loops, annotated
   time-series charts, or small-multiples sparklines—whether the final output is
@@ -29,6 +32,12 @@ A single source of truth for **publication-grade technical diagrams and data cha
 > **One Source, Two Formats (SVG & PNG Identical):** Always author the diagram as **clean, semantic vector SVG** first, then export crisp Retina PNG (`-f png -z 2`) and/or vector PDF (`-f pdf` or `-f both`) via [render_diagram.py](./scripts/render_diagram.py). Never fall back to mismatched raster generators or unstyled raw charts—both `.svg` and `.png` outputs stay 100% unified in Warm-Stone Editorial style.
 
 ## Signature Visual Identity (Non-Negotiable Rules)
+
+0. **True Visualization, NEVER Text-in-Boxes (第一铁律：图是可视化的体现，不是文字的堆砌)**
+   - **图是另一个可视化的角度产出概念，绝不是把文字换一种方式（套个框、分几栏）再表达一遍。** Prose explains linearly; a diagram earns its space ONLY when it encodes insight visually through **spatial position (2D coordinates/quadrants), magnitude & proportion (bar length, bubble area, traffic split width), topology & boundaries (forks, bypasses, walls, containment, failure lollipops pinned to exact hops), alignment (parallel-track diff), density (dot-grid coverage/blind spots), or nesting (multi-timescale loops)**.
+   - **Ban "PPT box-wall" / text-stacking anti-patterns (严禁框墙式文字搬运)**: NEVER take 3–4 paragraphs or bullet points from the article and stuff them into equal-sized rectangular cards stacked in columns. If a reader still has to read sentences line-by-line inside boxes to grasp the point, it is *typeset text wearing borders*, NOT a diagram—scrap it and re-encode the concept visually.
+   - **The Squint / Blur Test (眯眼去字检验)**: Blur or mentally erase all text inside the figure. Can you *still* see the core claim in 2 seconds from geometry alone (e.g., an 80/20 bypass split, a 17× bar drop, an upward scatter trend, a wall blocking a syscall, an island of tested dots inside a sea of missed ones)? If blurring leaves only "three identical boxes filled with lines of text", redesign before rendering.
+   - **Labels are anchors, not paragraphs**: Text inside a diagram exists strictly to anchor visual elements (short 2–6 word labels + exact numbers/units like `347 ms`, `80%`, `14–17×`), never 3–4 full descriptive sentences per card.
 
 1. **Rounded Warm-Stone Mat (`#E8E6DC`) + Top Title Band + Bright-Warm Stage (`#FAFAF8`)**:
    - Every graphic starts with a **rounded Warm Stone outer gallery mat (`#E8E6DC`, `rx="14"`)** that pairs seamlessly with Anthropic's `#FAF9F5` warm ivory digital paper.
@@ -68,11 +77,11 @@ Before writing any `<svg>`, pick the archetype from [archetypes.md](./references
 
 ## End-to-End Workflow
 
-### Step 1: Pick the Archetype, Palette Pair (<= 2 Accents), Language & Concrete Data Points
-1. Identify the **single core takeaway** the reader must grasp in 3 seconds.
+### Step 1: Pick the Visual Angle, Archetype, Palette Pair (<= 2 Accents) & Concrete Data Points
+1. **Find the visual-spatial angle first (NOT a text summary)**: Ask *"What relationship here is 10× clearer as geometry than as sentences?"*—proportion/scale (`17×` bar drop, `80/20` traffic fork), 2D coordinates (scatter/quadrant), boundary/containment (kernel wall, nested loops), topology (bypass vs. hot path + pinned failure lollipops), or coverage density (dot-grid blind spots). If the idea is just a list of prose points, do NOT draw a box-wall; either reframe it into a true visual encoding or keep it as prose/table.
 2. Pick **at most 2 organic accent colors** (e.g., `Clay + Cobalt Blue` or `Sage-Olive + Clay`) plus warm grays.
 3. Match the **SVG label language** to the host PDF or document (Chinese PDF/doc → concise natural Chinese + standard English tech terms; English PDF/doc or `use english` → plain, precise English).
-4. Select one of the 6 archetypes in [archetypes.md](./references/archetypes.md) and list every real name, number, threshold, or failure mode.
+4. Select one of the 6 archetypes in [archetypes.md](./references/archetypes.md) and distill every text label down to ultra-short anchors + hard numbers (never full prose paragraphs inside cards).
 
 ### Step 2: Author Clean Semantic SVG
 - Standard canvas width: **`viewBox="0 0 820 H"`** (explicit `width="820" height="H"` attributes).
@@ -96,9 +105,10 @@ python3 <skill-dir>/scripts/render_diagram.py ./figures/ -f png -z 2 -o ./assets
 
 ### Step 4: Mandatory Visual QA Before Delivery
 Always inspect every rendered `.png` using `read_file` before delivering or embedding:
-1. **Zero text collisions, clipping, or tiny cramped text**: check mat title, card subtitles (`>= 10.2px`), axis labels, and lollipop captions; confirm diagram labels match the host PDF/document language.
-2. **Exact Anthropic Warm-Stone craft**: confirm rounded `#E8E6DC` mat + floating top title + `#FAFAF8` bright-warm stage, `<= 2` organic accents, borderless soft tint bands, zero heavy dark pills, and zero drop shadows.
-3. **Instant 3-second clarity**: confirm a reader immediately grasps the thesis, anchors, and contrast without squinting.
+1. **True Visualization Gate (Squint / Blur Test — Pass/Fail)**: Squint at the image so text blurs out. Does the geometry alone (positions, bar/bubble proportions, forks, walls, nesting, dot density, arrows) express a distinct visual concept that prose cannot? Reject and redesign any "text-in-boxes" layout where cards merely restate article paragraphs.
+2. **Zero text collisions, clipping, or tiny cramped text**: check mat title, card subtitles (`>= 10.2px`), axis labels, and lollipop captions; confirm diagram labels match the host PDF/document language.
+3. **Exact Anthropic Warm-Stone craft**: confirm rounded `#E8E6DC` mat + floating top title + `#FAFAF8` bright-warm stage, `<= 2` organic accents, borderless soft tint bands, zero heavy dark pills, and zero drop shadows.
+4. **Instant 3-second clarity**: confirm a reader immediately grasps the thesis, anchors, and contrast without squinting.
 
 ## Composable Workflow
 - Pair with **`print-study-pdf`** to embed rounded Warm-Stone diagrams seamlessly onto Anthropic's `#FAF9F5` warm ivory digital PDF pages, keeping diagram label language aligned with the PDF prose language (Chinese by default; plain English on `use english`).

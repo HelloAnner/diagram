@@ -81,10 +81,11 @@ Use a standard canvas width of **`820px`** (`viewBox="0 0 820 H"` with explicit 
 | Body / Subtitle / Axis / Lollipop Caption | **`10.2px–10.8px`** *(floor `10.0px`)* | `400` or `600` | `#3A3935` or `#73726C` |
 | Inline Soft Badge / Micro Annotation | `9.8px–10.2px` | `600` or `700` | Dark accent on soft tint |
 
-### Language & Label Guidelines (Match Host PDF / Document)
+### Language & Label Guidelines (Visual-First, Anti-Text-Stacking)
+- **Visual encoding carries the meaning; text only anchors it**: Never treat SVG boxes as mini paragraphs or repackaged bullet lists. If a diagram still looks like "cards full of sentences" when you squint past the text, replace text walls with visual primitives (proportional bars/areas, 2D axes, forks/bypasses, boundaries, dot density, aligned diffs, or clean directional arrows).
 - **Consistent with document language**: Use **concise, natural Chinese + standard English technical terms** (`ReadView`, `WAL`, `P99`, `16 KB`, `ENOTCONN`) when the host PDF/document is Chinese (default in `print-study-pdf`), and **plain, everyday English + exact technical terms** when the host PDF/document is English (e.g., `use english`).
-- **Keep cards airy (never pack 4–5 tiny lines into one narrow card)**:
-  - Max **1 bold title + 2 concise lines** per standard card (`>= 10.2px`), letting whitespace carry visual clarity.
+- **Strict text budget per element (keep cards airy, never pack prose into boxes)**:
+  - Max **1 short bold title (2–6 words) + 1–2 concise anchor phrases/numbers** per node (`>= 10.2px`). Never write multi-sentence explanations inside cards—put explanation in surrounding prose or the figure caption, and let the graphic's geometry speak in 3 seconds.
 
 ---
 
