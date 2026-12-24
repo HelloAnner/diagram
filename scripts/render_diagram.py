@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import os
 import platform
+import re
 import shutil
 import subprocess
 import sys
@@ -25,6 +26,7 @@ from pathlib import Path
 
 
 WARM_MAT_HEX = {"#e8e6dc", "#e8e5dc", "#eae7df", "#ebe8df"}
+BANNED_LEGACY_HEX = {"#b83333", "#6d4dc7"}
 
 
 def _find_tool(name: str) -> str | None:
@@ -87,8 +89,12 @@ def check_environment() -> int:
     return 0 if ok else 1
 
 
-def lint_svg(svg_path: Path) -> list[str]:
-    """Run lightweight structural & Warm-Stone style checks on an SVG file."""
+def lint_svg(svg_path: Path) -> tuple[list[str], list[str]]:
+    """Run structural & Anthropic Warm-Stone quality-gate checks on an SVG file.
+
+    Returns (errors, warnings).
+    """
+    errors: list[str] = []
     warnings: list[str] = []
     try:
         tree = ET.parse(svg_path)
@@ -98,20 +104,79 @@ def lint_svg(svg_path: Path) -> list[str]:
 
     root = tree.getroot()
     if not root.attrib.get("viewBox"):
-        warnings.append("Missing explicit viewBox attribute (needed for predictable PNG/PDF scaling).")
+        errors.append("Missing explicit viewBox attribute (needed for predictable PNG/PDF scaling).")
 
-    # Check if outer warm-stone mat is present among the first few rects
-    rects = [el for el in root.iter() if el.tag.endswith("rect")][:4]
-    fills = {r.attrib.get("fill", "").strip().lower() for r in rects}
+    # Check outer warm-stone mat & rounded corners
+    rects = [el for el in root.iter() if el.tag.endswith("rect")]
+    fills = {r.attrib.get("fill", "").strip().lower() for r in rects[:4]}
     if not (fills & WARM_MAT_HEX):
         warnings.append("Outer warm-stone mat (#E8E6DC / #E8E5DC) not detected in top-level rects.")
+    elif rects and rects[0].attrib.get("fill", "").strip().lower() in WARM_MAT_HEX and not rects[0].attrib.get("rx"):
+        warnings.append("Outer warm-stone mat lacks rounded corners (rx=\"14\").")
 
-    # Warn against drop-shadow filters that can rasterize text or add muddy chrome
-    has_shadow = any(el.tag.endswith("feDropShadow") for el in root.iter())
-    if has_shadow:
-        warnings.append("feDropShadow detected; Warm-Stone editorial style uses flat gallery mats with zero shadows.")
+    # Ban drop-shadow filters
+    if any(el.tag.endswith("feDropShadow") for el in root.iter()):
+        errors.append("feDropShadow detected; Warm-Stone editorial style uses flat gallery mats with zero shadows.")
 
-    return warnings
+    # Check legacy harsh colors
+    for el in root.iter():
+        for attr in ("fill", "stroke"):
+            val = el.attrib.get(attr, "").strip().lower()
+            if val in BANNED_LEGACY_HEX:
+                warnings.append(f"Legacy harsh accent `{val}` detected; use <= 2 organic Anthropic accents.")
+                break
+
+    # Detect stage Y to spot stacked top headers
+    stage_y = 16.0
+    for r in rects[1:4]:
+        if r.attrib.get("fill", "").strip().lower() in {"#fafaf8", "#faf9f5", "#ffffff"}:
+            try:
+                stage_y = float(r.attrib.get("y", "16"))
+            except ValueError:
+                pass
+            break
+
+    texts = [el for el in root.iter() if el.tag.endswith("text")]
+    top_header_lines: list[str] = []
+    tiny_count = 0
+    total_cjk_equiv = 0
+    for t in texts:
+        txt = "".join(t.itertext()).strip()
+        if not txt:
+            continue
+        cjk = len(re.findall(r"[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]", txt))
+        asc = len(re.findall(r"[A-Za-z0-9_./:-]", txt))
+        total_cjk_equiv += cjk + (asc + 1) // 2
+
+        if re.search(r"(?i)\bFIG(?:URE)?\s*0?\d+\b", txt):
+            errors.append(f"Redundant `FIG XX` eyebrow inside SVG (`{txt[:50]}`); omit figure numbering inside SVG.")
+        try:
+            ty = float(t.attrib.get("y", "999"))
+        except ValueError:
+            ty = 999.0
+        if stage_y > 24 and ty < stage_y:
+            top_header_lines.append(txt)
+
+        fs_raw = t.attrib.get("font-size", "")
+        if fs_raw:
+            try:
+                if float(re.sub(r"px$", "", fs_raw.strip())) < 9.0:
+                    tiny_count += 1
+            except ValueError:
+                pass
+
+    if len(top_header_lines) >= 2:
+        errors.append(
+            f"Detected {len(top_header_lines)} stacked header lines in top mat; use headerless mat in PDFs or <= 1 short headline."
+        )
+    if tiny_count:
+        warnings.append(f"Detected {tiny_count} text elements below 9.0px; keep readable labels >= 10.2px.")
+    if total_cjk_equiv > 460:
+        warnings.append(
+            f"SVG contains ~{total_cjk_equiv} CJK-equiv chars; verify via Squint/Blur Test that it is visual encoding, not text-in-boxes."
+        )
+
+    return errors, warnings
 
 
 def render_one(
@@ -121,10 +186,16 @@ def render_one(
     fmt: str,
     scale: float,
     rsvg: str | None,
+    strict: bool = False,
 ) -> list[Path]:
-    warnings = lint_svg(svg_path)
+    errors, warnings = lint_svg(svg_path)
+    for e in errors:
+        print(f"  [ERROR] {svg_path.name}: {e}", file=sys.stderr)
     for w in warnings:
         print(f"  [WARN] {svg_path.name}: {w}", file=sys.stderr)
+    if strict and errors:
+        print(f"[BLOCKED] {svg_path.name} failed --strict SVG quality gate.", file=sys.stderr)
+        sys.exit(2)
 
     formats = ["png", "pdf"] if fmt == "both" else [fmt]
     outputs: list[Path] = []
@@ -198,6 +269,11 @@ def main() -> None:
         "--output",
         help="Output file path (single SVG + single format) or output directory",
     )
+    parser.add_argument(
+        "--strict",
+        action="store_true",
+        help="Abort rendering if any SVG quality-gate ERROR is found",
+    )
     args = parser.parse_args()
 
     if args.check_env:
@@ -226,7 +302,7 @@ def main() -> None:
             sys.exit(1)
         out_dir = Path(args.output).expanduser().resolve() if args.output else in_path
         for svg_file in svg_files:
-            render_one(svg_file, out_dir, None, args.format, args.scale, rsvg)
+            render_one(svg_file, out_dir, None, args.format, args.scale, rsvg, strict=args.strict)
     else:
         out_file: Path | None = None
         out_dir = None
@@ -236,7 +312,7 @@ def main() -> None:
                 out_dir = candidate
             else:
                 out_file = candidate
-        render_one(in_path, out_dir, out_file, args.format, args.scale, rsvg)
+        render_one(in_path, out_dir, out_file, args.format, args.scale, rsvg, strict=args.strict)
 
 
 if __name__ == "__main__":

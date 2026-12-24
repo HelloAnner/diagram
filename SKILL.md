@@ -98,14 +98,14 @@ Before writing any `<svg>`, pick the archetype from [archetypes.md](./references
 First verify the local renderer on a new host (`python3 <skill-dir>/scripts/render_diagram.py --check-env`), then render:
 
 ```bash
-# Export crisp 2x Retina PNG (1640px wide for an 820px SVG)
-python3 <skill-dir>/scripts/render_diagram.py diagram.svg -f png -z 2 -o diagram.png
+# Export crisp 2x Retina PNG with strict quality gate (1640px wide for an 820px SVG)
+python3 <skill-dir>/scripts/render_diagram.py diagram.svg -f png -z 2 --strict -o diagram.png
 
 # Export both Retina PNG and lossless vector PDF (e.g., for Markdown + LaTeX)
-python3 <skill-dir>/scripts/render_diagram.py diagram.svg -f both -z 2 -o ./out/
+python3 <skill-dir>/scripts/render_diagram.py diagram.svg -f both -z 2 --strict -o ./out/
 
-# Batch-render an entire directory of SVGs to PNG
-python3 <skill-dir>/scripts/render_diagram.py ./figures/ -f png -z 2 -o ./assets/
+# Batch-render an entire directory of SVGs with strict validation
+python3 <skill-dir>/scripts/render_diagram.py ./figures/ -f png -z 2 --strict -o ./assets/
 ```
 
 ### Step 4: Mandatory Visual QA Before Delivery
